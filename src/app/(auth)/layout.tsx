@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { Logo } from '@/components/site/Logo';
+import { ContourField } from '@/components/site/ContourField';
 import { PipesGraphic } from '@/components/site/PipeGraphics';
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
@@ -17,13 +18,15 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <div className="w-full max-w-md">{children}</div>
         </main>
       </div>
-      <div className="relative hidden overflow-hidden bg-gradient-to-br from-brand-50 via-white to-accent-50 lg:block">
-        <div className="absolute inset-0 bg-grid-light [background-size:40px_40px]" />
+      <div className="relative hidden overflow-hidden lg:block">
+        <div className="absolute inset-0">
+          <ContourField />
+        </div>
         <div className="relative flex h-full flex-col justify-center px-14">
           <div className="relative aspect-[6/5] w-full max-w-lg">
             <PipesGraphic />
           </div>
-          <h2 className="mt-6 max-w-md text-3xl font-extrabold text-slate-900">Order pipes, track every step.</h2>
+          <h2 className="mt-6 max-w-md text-4xl font-extrabold tracking-[-0.03em] text-slate-900">Order pipes, track every step.</h2>
         </div>
       </div>
     </div>

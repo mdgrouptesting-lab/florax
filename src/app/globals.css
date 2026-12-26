@@ -5,10 +5,10 @@
 @layer base {
   :root {
     --bg: 255 255 255;
-    --fg: 11 18 32;
-    --muted: 102 115 145;
+    --fg: 21 28 25;
+    --muted: 102 117 109;
     --card: 255 255 255;
-    --border: 226 232 240;
+    --border: 223 230 226;
   }
 
   .dark {
@@ -45,7 +45,7 @@
 
 @layer components {
   .surface {
-    @apply rounded-2xl border border-slate-200 bg-white shadow-soft dark:border-slate-800 dark:bg-slate-900/60;
+    @apply rounded-3xl border border-slate-200 bg-white shadow-soft dark:border-slate-800 dark:bg-slate-900/60;
   }
 
   .muted {
@@ -77,12 +77,36 @@
   .text-balance {
     text-wrap: balance;
   }
+  /* Headline gradient that slowly travels through the palette. */
   .gradient-text {
-    @apply bg-gradient-to-r from-brand-600 via-brand-500 to-accent-500 bg-clip-text text-transparent;
+    background-image: linear-gradient(100deg, #12834f, #0d9488, #0284c7, #0d9488, #65a30d, #d97706, #12834f);
+    background-size: 400% 100%;
+    animation: gradient-travel 14s linear infinite;
+    @apply bg-clip-text text-transparent;
+  }
+  /* Light moving along a pipe, sideways or downwards. */
+  .pipe-flow {
+    background-image: repeating-linear-gradient(90deg, transparent 0 40px, rgba(255, 255, 255, 0.55) 70px, transparent 100px 160px);
+    background-size: 160px 100%;
+    animation: pipe-flow 3.2s linear infinite;
+  }
+  .pipe-flow-y {
+    background-image: repeating-linear-gradient(180deg, transparent 0 40px, rgba(255, 255, 255, 0.55) 70px, transparent 100px 160px);
+    background-size: 100% 160px;
+    animation: pipe-flow-y 3.2s linear infinite;
   }
   .mask-fade-x {
     mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
   }
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+@keyframes gradient-travel { to { background-position: -400% 0; } }
+@keyframes pipe-flow { to { background-position: 160px 0; } }
+@keyframes pipe-flow-y { to { background-position: 0 160px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition: none !important; }
 }

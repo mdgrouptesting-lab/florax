@@ -9,7 +9,7 @@ import { nav } from '@/content/site';
 import { cn } from '@/lib/utils';
 import { Logo } from './Logo';
 
-/** Sticky glass header: logo, links with an active pill, shop button on the right. */
+/** Floating pill header: logo, links, account and shop button. */
 export function SiteHeader() {
   const pathname = usePathname();
   const { user, isAdmin } = useAuth();
@@ -27,17 +27,19 @@ export function SiteHeader() {
 
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
   const account = user
-    ? { label: isAdmin ? 'Admin' : 'My Orders', href: isAdmin ? '/admin' : '/dashboard' }
-    : { label: 'Sign In', href: '/login' };
+    ? { label: isAdmin ? 'Admin' : 'My orders', href: isAdmin ? '/admin' : '/dashboard' }
+    : { label: 'Sign in', href: '/login' };
 
   return (
     <header
-      className={cn(
-        'sticky top-0 z-50 border-b bg-white/85 backdrop-blur-xl transition-shadow',
-        scrolled ? 'border-slate-200 shadow-[0_6px_24px_-12px_rgba(11,18,32,.18)]' : 'border-transparent',
-      )}
+      className="sticky top-0 z-50 h-[88px] px-3 pt-3 sm:px-6"
     >
-      <div className="mx-auto flex h-[72px] max-w-[1280px] items-center justify-between gap-6 px-5 sm:px-8">
+      <div
+        className={cn(
+          'mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-6 rounded-full border border-white bg-white/85 pl-5 pr-3 backdrop-blur-xl transition-shadow',
+          scrolled ? 'shadow-[0_14px_40px_-16px_rgba(14,30,22,.35)]' : 'shadow-sm',
+        )}
+      >
         <Logo />
 
         <nav className="hidden items-center gap-1 lg:flex">
@@ -46,9 +48,9 @@ export function SiteHeader() {
               key={l.href}
               href={l.href}
               className={cn(
-                'rounded-lg px-3 py-2 text-[14px] font-medium transition',
+                'rounded-full px-3.5 py-2 text-[14.5px] font-medium transition',
                 isActive(l.href)
-                  ? 'bg-brand-50 text-brand-700'
+                  ? 'bg-slate-900 text-white'
                   : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
               )}
             >
@@ -60,22 +62,22 @@ export function SiteHeader() {
         <div className="hidden items-center gap-2 lg:flex">
           <Link
             href={account.href}
-            className="inline-flex h-10 items-center gap-2 rounded-xl px-4 text-[14px] font-semibold text-slate-700 transition hover:bg-slate-100"
+            className="inline-flex h-10 items-center gap-2 rounded-full px-4 text-[14px] font-semibold text-slate-700 transition hover:bg-slate-100"
           >
             {user && <LayoutDashboard size={16} />}
             {account.label}
           </Link>
           <Link
             href="/products"
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-brand-600 px-4 text-[14px] font-semibold text-white shadow-lift transition hover:bg-brand-700"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-gradient-to-r from-brand-600 to-teal-700 px-5 text-[14px] font-semibold text-white transition hover:from-brand-700 hover:to-teal-800"
           >
-            Shop Pipes <ArrowRight size={15} />
+            Shop pipes <ArrowRight size={15} />
           </Link>
         </div>
 
         <button
           onClick={() => setOpen((v) => !v)}
-          className="grid h-11 w-11 place-items-center rounded-xl border border-slate-200 text-slate-700 lg:hidden"
+          className="grid h-11 w-11 place-items-center rounded-full border border-slate-200 text-slate-700 lg:hidden"
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
         >
@@ -84,7 +86,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <div className="max-h-[calc(100vh-72px)] overflow-y-auto border-t border-slate-200 bg-white px-5 pb-6 pt-3 lg:hidden">
+        <div className="mt-2 max-h-[calc(100vh-100px)] overflow-y-auto rounded-3xl border border-slate-200 bg-white p-4 shadow-soft lg:hidden">
           <nav className="grid gap-1">
             {nav.map((l) => (
               <Link
@@ -110,7 +112,7 @@ export function SiteHeader() {
               href="/products"
               className="rounded-xl bg-brand-600 py-3 text-center text-[14px] font-semibold text-white"
             >
-              Shop Pipes
+              Shop pipes
             </Link>
           </div>
         </div>

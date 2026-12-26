@@ -96,7 +96,7 @@ export function ProductGrid({ limit }: { limit?: number }) {
               key={p.id}
               className="surface flex flex-col overflow-hidden transition hover:-translate-y-1 hover:shadow-lift"
             >
-              <div className="relative aspect-[4/3] bg-brand-50">
+              <div className="relative aspect-[4/3] bg-slate-100">
                 {p.imageUrl ? (
                   <Image
                     src={p.imageUrl}

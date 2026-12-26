@@ -1,35 +1,15 @@
 import Link from 'next/link';
-import { cn } from '@/lib/utils';
 import { site } from '@/content/site';
 
-export function Logo({ light }: { light?: boolean }) {
+export function Logo() {
   return (
-    <Link href="/" className="group flex shrink-0 items-center gap-2.5">
-      <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 shadow-lift transition group-hover:scale-105">
-        <svg viewBox="0 0 32 32" className="h-6 w-6" fill="none" aria-hidden>
-          <path d="M9 26V12a4 4 0 0 1 4-4h12" stroke="white" strokeWidth="5" strokeLinejoin="round" />
-          <path d="M9 18h9" stroke="white" strokeWidth="5" />
-          <path d="M25 4.5v7M5.5 26h7" stroke="#F7C948" strokeWidth="2.4" strokeLinecap="round" />
-        </svg>
-      </span>
-      <span className="leading-tight">
-        <span
-          className={cn(
-            'block font-display text-[17px] font-extrabold tracking-tight',
-            light ? 'text-white' : 'text-slate-900',
-          )}
-        >
-          FLO<span className={light ? 'text-brand-400' : 'text-brand-600'}>RAX</span>
-        </span>
-        <span
-          className={cn(
-            'block text-[9.5px] font-semibold uppercase tracking-[0.16em]',
-            light ? 'text-slate-400' : 'text-slate-500',
-          )}
-        >
-          {site.tagline}
-        </span>
-      </span>
+    <Link href="/" aria-label={`${site.name} home`} className="group flex shrink-0 items-center gap-2.5">
+      <svg viewBox="0 0 40 40" className="h-9 w-9 transition-transform duration-500 group-hover:rotate-90" aria-hidden>
+        <circle cx="20" cy="20" r="18" fill="#12834f" />
+        <circle cx="20" cy="20" r="12" fill="#fff" />
+        <path d="M8.6 21.5c3.800-3 7.600 3 11.400 0s7.600-3 11.400 0A11.500 11.500 0 0 1 8.600 21.500Z" fill="#22a366" />
+      </svg>
+      <span className="text-[21px] font-extrabold tracking-[-0.04em] text-slate-900">florax</span>
     </Link>
   );
 }

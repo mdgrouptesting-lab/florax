@@ -19,11 +19,11 @@ type Size = 'sm' | 'md' | 'lg';
 
 const VARIANTS: Record<Variant, string> = {
   primary:
-    'bg-brand-600 text-white shadow-lift hover:bg-brand-700 focus-visible:outline-brand-600 disabled:bg-brand-300',
+    'bg-gradient-to-r from-brand-600 to-teal-700 text-white shadow-lift hover:from-brand-700 hover:to-teal-800 focus-visible:outline-brand-600',
   secondary:
     'bg-ink-900 text-white hover:bg-ink-800 focus-visible:outline-ink-900 dark:bg-white dark:text-ink-900 dark:hover:bg-slate-200',
   outline:
-    'border border-slate-300 bg-white/70 text-slate-800 hover:border-brand-400 hover:text-brand-700 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-200 dark:hover:text-white',
+    'border border-slate-300 bg-white/80 text-slate-800 hover:border-brand-400 hover:text-brand-700 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-200 dark:hover:text-white',
   ghost:
     'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800/70',
   danger: 'bg-rose-600 text-white hover:bg-rose-700 focus-visible:outline-rose-600',
@@ -51,7 +51,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       ref={ref}
       disabled={disabled || loading}
       className={cn(
-        'inline-flex select-none items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200',
+        'inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200',
         'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2',
         'disabled:cursor-not-allowed disabled:opacity-60 active:scale-[.98]',
         VARIANTS[variant],
@@ -88,7 +88,7 @@ export function LinkButton({
     <Link
       href={href}
       className={cn(
-        'inline-flex select-none items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 active:scale-[.98]',
+        'inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 active:scale-[.98]',
         VARIANTS[variant],
         SIZES[size],
         className,

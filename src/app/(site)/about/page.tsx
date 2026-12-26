@@ -21,7 +21,6 @@ export default function AboutPage() {
       <Section>
         <div className="container grid items-center gap-12 lg:grid-cols-2">
           <div>
-            <span className="eyebrow mb-4">Who we are</span>
             <h2 className="text-3xl font-bold leading-tight text-slate-900 sm:text-4xl">
               A manufacturer you can order from directly
             </h2>
@@ -43,15 +42,14 @@ export default function AboutPage() {
               </LinkButton>
             </div>
           </div>
-          <div className="relative aspect-[6/5] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-soft">
-            <div className="absolute inset-0 bg-grid-light [background-size:24px_24px]" />
+          <div className="relative aspect-[6/5] overflow-hidden rounded-[2.5rem] bg-slate-100">
             <PipesGraphic />
           </div>
         </div>
       </Section>
       <Section className="border-t border-slate-200 bg-slate-50">
         <div className="container">
-          <SectionHeading eyebrow="What matters to us" title="How we work" />
+          <SectionHeading title="What matters to us" />
           <div className="grid gap-6 lg:grid-cols-3">
             {about.values.map((v) => (
               <article key={v.title} className="surface p-7">

@@ -1,0 +1,31 @@
+import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
+import { Logo } from '@/components/site/Logo';
+import { PipesGraphic } from '@/components/site/PipeGraphics';
+
+export default function AuthLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="grid min-h-screen lg:grid-cols-2">
+      <div className="flex flex-col px-5 py-8 sm:px-10">
+        <div className="flex items-center justify-between">
+          <Logo />
+          <Link href="/" className="flex items-center gap-1.5 text-[13px] font-medium text-slate-500 transition hover:text-brand-600">
+            <ArrowLeft size={14} /> Back to site
+          </Link>
+        </div>
+        <main className="flex flex-1 items-center justify-center py-10">
+          <div className="w-full max-w-md">{children}</div>
+        </main>
+      </div>
+      <div className="relative hidden overflow-hidden bg-gradient-to-br from-brand-50 via-white to-accent-50 lg:block">
+        <div className="absolute inset-0 bg-grid-light [background-size:40px_40px]" />
+        <div className="relative flex h-full flex-col justify-center px-14">
+          <div className="relative aspect-[6/5] w-full max-w-lg">
+            <PipesGraphic />
+          </div>
+          <h2 className="mt-6 max-w-md text-3xl font-extrabold text-slate-900">Order pipes, track every step.</h2>
+        </div>
+      </div>
+    </div>
+  );
+}

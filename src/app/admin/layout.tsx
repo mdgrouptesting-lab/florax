@@ -1,0 +1,47 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { collection, onSnapshot, query, where } from 'firebase/firestore';
+import { Boxes, Handshake, LayoutDashboard, Newspaper, Package, Settings } from 'lucide-react';
+import { db } from '@/lib/firebase';
+import { DashboardShell, type NavLink } from '@/components/dashboard/Shell';
+import { useAuth } from '@/components/providers/AuthProvider';
+
+export default function AdminLayout({ children }: { children: React.ReactNode }) {
+  const { isAdmin } = useAuth();
+  const [orders, setOrders] = useState(0);
+  const [dealers, setDealers] = useState(0);
+
+  useEffect(() => {
+    if (!isAdmin) return;
+    const a = onSnapshot(
+      query(collection(db, 'orders'), where('status', '==', 'pending')),
+      (s) => setOrders(s.size),
+      () => setOrders(0),
+    );
+    const b = onSnapshot(
+      query(collection(db, 'dealerApplications'), where('handled', '==', false)),
+      (s) => setDealers(s.size),
+      () => setDealers(0),
+    );
+    return () => {
+      a();
+      b();
+    };
+  }, [isAdmin]);
+
+  const links: NavLink[] = [
+    { label: 'Overview', href: '/admin', icon: LayoutDashboard, exact: true },
+    { label: 'Orders', href: '/admin/orders', icon: Package, badge: orders },
+    { label: 'Products', href: '/admin/products', icon: Boxes },
+    { label: 'Dealers', href: '/admin/dealers', icon: Handshake, badge: dealers },
+    { label: 'Feed', href: '/admin/feed', icon: Newspaper },
+    { label: 'Payment Settings', href: '/admin/settings', icon: Settings },
+  ];
+
+  return (
+    <DashboardShell links={links} title="Florax Admin" requireAdmin>
+      {children}
+    </DashboardShell>
+  );
+}

@@ -1,0 +1,140 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isText(value, min, max) {
+      return value is string && value.size() >= min && value.size() <= max;
+    }
+
+    /* ------------------------------------------------------------- users */
+    match /users/{uid} {
+      allow read: if isSelf(uid) || isAdmin();
+
+      // A new account may only create its own doc, as a customer.
+      allow create: if isSelf(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.role == 'customer'
+        && request.resource.data.get('blocked', false) == false;
+
+      // Customers may edit their profile but never their role or blocked flag.
+      allow update: if (isSelf(uid)
+          && request.resource.data.role == resource.data.role
+          && request.resource.data.get('blocked', false) == resource.data.get('blocked', false))
+        || isAdmin();
+
+      allow delete: if isAdmin();
+    }
+
+    /* ---------------------------------------------------------- products */
+    match /products/{productId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    /* ------------------------------------------------------------ orders */
+
+    // An order as a customer may write it: their own, pending, for a published
+    // in-stock product, at that product's current price, and with no field an
+    // admin is responsible for.
+    function isValidCustomerOrder() {
+      let o = request.resource.data;
+      let product = get(/databases/$(database)/documents/products/$(o.productId)).data;
+      return signedIn()
+        && o.userId == request.auth.uid
+        && o.status == 'pending'
+        && product.published == true
+        && product.inStock == true
+        && o.productName == product.name
+        && o.unitPrice == product.price
+        && o.quantity is int
+        && o.quantity >= product.minQuantity
+        && o.quantity <= 100000
+        && o.amount == o.unitPrice * o.quantity
+        && isText(o.name, 1, 120)
+        && isText(o.phone, 6, 20)
+        && isText(o.address, 5, 600)
+        && isText(o.utr, 6, 40)
+        && isText(o.screenshotUrl, 10, 500)
+        && o.screenshotUrl.matches('https://res[.]cloudinary[.]com/.*')
+        && isText(o.note, 0, 1000)
+        && o.createdAt == request.time
+        && o.keys().hasOnly(['userId', 'userEmail', 'productId', 'productName', 'unit',
+             'unitPrice', 'quantity', 'amount', 'name', 'phone', 'address', 'gstin',
+             'utr', 'screenshotUrl', 'note', 'status', 'createdAt']);
+    }
+
+    match /orders/{orderId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isValidCustomerOrder();
+
+      // After a rejection the customer may correct the payment proof only.
+      allow update: if isAdmin()
+        || (signedIn()
+            && resource.data.userId == request.auth.uid
+            && resource.data.status == 'rejected'
+            && request.resource.data.status == 'pending'
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['status', 'utr', 'screenshotUrl'])
+            && isText(request.resource.data.utr, 6, 40)
+            && isText(request.resource.data.screenshotUrl, 10, 500)
+            && request.resource.data.screenshotUrl.matches('https://res[.]cloudinary[.]com/.*'));
+
+      allow delete: if isAdmin();
+    }
+
+    /* ----------------------------------------------- dealer applications */
+    match /dealerApplications/{docId} {
+      // Public form: anyone may submit, only admins may read.
+      allow create: if request.resource.data.handled == false
+        && request.resource.data.createdAt == request.time
+        && isText(request.resource.data.name, 1, 120)
+        && isText(request.resource.data.businessName, 1, 160)
+        && isText(request.resource.data.phone, 6, 20)
+        && isText(request.resource.data.email, 3, 160)
+        && isText(request.resource.data.address, 1, 600)
+        && isText(request.resource.data.city, 1, 120)
+        && isText(request.resource.data.state, 1, 120)
+        && isText(request.resource.data.pincode, 0, 12)
+        && isText(request.resource.data.gstin, 0, 20)
+        && isText(request.resource.data.businessType, 1, 80)
+        && isText(request.resource.data.experience, 0, 80)
+        && isText(request.resource.data.message, 0, 2000)
+        && request.resource.data.keys().hasOnly(['name', 'businessName', 'phone', 'email',
+             'address', 'city', 'state', 'pincode', 'gstin', 'businessType', 'experience',
+             'message', 'handled', 'createdAt']);
+      allow read, update, delete: if isAdmin();
+    }
+
+    /* -------------------------------------------------------------- feed */
+    match /feed/{postId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    /* ---------------------------------------------------------- settings */
+    match /settings/{docId} {
+      allow read: if true;          // checkout needs the QR / UPI id
+      allow write: if isAdmin();
+    }
+
+    /* Everything else is closed. */
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

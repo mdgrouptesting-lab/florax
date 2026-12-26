@@ -1,0 +1,15 @@
+import { LinkButton } from '@/components/ui';
+
+export default function NotFound() {
+  return (
+    <main className="grid min-h-screen place-items-center px-5 text-center">
+      <div>
+        <p className="font-display text-7xl font-extrabold text-brand-600">404</p>
+        <h1 className="mt-4 text-2xl font-bold text-slate-900">Page not found</h1>
+        <LinkButton href="/" className="mt-6">
+          Back to home
+        </LinkButton>
+      </div>
+    </main>
+  );
+}

@@ -1,4 +1,5 @@
 import { SiteHeader } from '@/components/site/SiteHeader';
+import { ContactWidget } from '@/components/site/ContactWidget';
 import { Footer } from '@/components/site/Footer';
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -7,6 +8,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <SiteHeader />
       <main className="flex-1">{children}</main>
       <Footer />
+      <ContactWidget />
     </div>
   );
 }

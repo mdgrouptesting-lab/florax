@@ -151,6 +151,27 @@ service cloud.firestore {
       allow read, update, delete: if isAdmin();
     }
 
+    /* --------------------------------------------- consultation requests */
+    match /bookings/{docId} {
+      // Public form: anyone may submit, only admins may read.
+      allow create: if request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time
+        && isText(request.resource.data.name, 1, 120)
+        && isText(request.resource.data.phone, 6, 20)
+        && isText(request.resource.data.city, 1, 120)
+        && isText(request.resource.data.state, 1, 120)
+        && isText(request.resource.data.area, 1, 80)
+        && isText(request.resource.data.assistance, 1, 80)
+        && isText(request.resource.data.meeting, 1, 80)
+        && isText(request.resource.data.preferredDate, 10, 10)
+        && isText(request.resource.data.preferredTime, 1, 40)
+        && isText(request.resource.data.message, 0, 1000)
+        && request.resource.data.keys().hasOnly(['name', 'phone', 'city', 'state', 'area',
+             'assistance', 'meeting', 'preferredDate', 'preferredTime', 'message', 'status',
+             'createdAt']);
+      allow read, update, delete: if isAdmin();
+    }
+
     /* -------------------------------------------------------------- feed */
     match /feed/{postId} {
       allow read: if true;

@@ -2,18 +2,19 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { Boxes, Handshake, IndianRupee, Package } from 'lucide-react';
-import { watchAllOrders, watchAllProducts, watchDealers } from '@/lib/queries';
-import type { DealerApplication, Order, Product } from '@/lib/types';
+import { Boxes, CalendarCheck, Handshake, IndianRupee, Package } from 'lucide-react';
+import { watchAllOrders, watchAllProducts, watchBookings, watchDealers } from '@/lib/queries';
+import type { Booking, DealerApplication, Order, Product } from '@/lib/types';
 import { formatINR } from '@/lib/utils';
 
 export default function AdminOverview() {
   const [orders, setOrders] = useState<Order[] | null>(null);
   const [products, setProducts] = useState<Product[] | null>(null);
+  const [bookings, setBookings] = useState<Booking[] | null>(null);
   const [dealers, setDealers] = useState<DealerApplication[] | null>(null);
 
   useEffect(() => {
-    const stops = [watchAllOrders(setOrders), watchAllProducts(setProducts), watchDealers(setDealers)];
+    const stops = [watchAllOrders(setOrders), watchAllProducts(setProducts), watchDealers(setDealers), watchBookings(setBookings)];
     return () => stops.forEach((s) => s());
   }, []);
 
@@ -22,6 +23,7 @@ export default function AdminOverview() {
   const cards = [
     { label: 'Orders to verify', value: orders?.filter((o) => o.status === 'pending').length, icon: Package, href: '/admin/orders' },
     { label: 'Verified sales', value: verified && formatINR(verified.reduce((n, o) => n + o.amount, 0)), icon: IndianRupee, href: '/admin/orders' },
+    { label: 'New consultation requests', value: bookings?.filter((b) => b.status === 'new').length, icon: CalendarCheck, href: '/admin/requests' },
     { label: 'New dealer applications', value: dealers?.filter((d) => !d.handled).length, icon: Handshake, href: '/admin/dealers' },
     { label: 'Published products', value: products?.filter((p) => p.published).length, icon: Boxes, href: '/admin/products' },
   ];

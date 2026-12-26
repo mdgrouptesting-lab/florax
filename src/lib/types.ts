@@ -68,6 +68,24 @@ export interface DealerApplication {
   createdAt: number;
 }
 
+export type BookingStatus = 'new' | 'scheduled' | 'done' | 'cancelled';
+
+export interface Booking {
+  id: string;
+  name: string;
+  phone: string;
+  city: string;
+  state: string;
+  area: string;
+  assistance: string;
+  meeting: string;
+  preferredDate: string; // yyyy-mm-dd
+  preferredTime: string;
+  message: string;
+  status: BookingStatus;
+  createdAt: number;
+}
+
 export interface FeedPost {
   id: string;
   caption: string;

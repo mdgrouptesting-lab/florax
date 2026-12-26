@@ -13,7 +13,7 @@ import {
   type Query,
 } from 'firebase/firestore';
 import { db, isFirebaseConfigured } from '@/lib/firebase';
-import type { DealerApplication, FeedPost, Order, PaymentSettings, Product } from '@/lib/types';
+import type { Booking, DealerApplication, FeedPost, Order, PaymentSettings, Product } from '@/lib/types';
 
 /** Firestore Timestamp | number | undefined -> epoch millis */
 export function toMillis(value: unknown): number {
@@ -89,6 +89,16 @@ export const watchDealers = (cb: (l: DealerApplication[]) => void, onError?: () 
     cb,
     onError,
   );
+
+export const watchBookings = (cb: (l: Booking[]) => void, onError?: () => void) =>
+  watchList<Booking>(() => query(collection(db, 'bookings'), orderBy('createdAt', 'desc')), cb, onError);
+
+/** WhatsApp number in international digits, or '' until an admin saves one. */
+export async function fetchWhatsApp(): Promise<string> {
+  if (!isFirebaseConfigured) return '';
+  const snap = await getDoc(doc(db, 'settings', 'contact'));
+  return (snap.data()?.whatsapp as string | undefined) ?? '';
+}
 
 export const watchFeed = (cb: (l: FeedPost[]) => void, onError?: () => void) =>
   watchList<FeedPost>(() => query(collection(db, 'feed'), orderBy('createdAt', 'desc')), cb, onError);

@@ -6,6 +6,7 @@ import { addDoc, collection, deleteDoc, doc, serverTimestamp, updateDoc } from '
 import { Boxes, Pencil, Plus, Trash2 } from 'lucide-react';
 import { db } from '@/lib/firebase';
 import { watchAllProducts } from '@/lib/queries';
+import { deletePhoto } from '@/lib/upload';
 import type { Product } from '@/lib/types';
 import { useToast } from '@/components/providers/ToastProvider';
 import { Badge, Button, EmptyState, Field, Input, Select, Skeleton, Textarea } from '@/components/ui';
@@ -77,6 +78,7 @@ export default function AdminProductsPage() {
     if (!window.confirm(`Delete "${p.name}"? This cannot be undone.`)) return;
     try {
       await deleteDoc(doc(db, 'products', p.id));
+      void deletePhoto(p.imageUrl);
       toast('Product deleted.', 'success');
     } catch {
       toast('Could not delete the product.', 'error');
@@ -120,13 +122,11 @@ export default function AdminProductsPage() {
               <Textarea value={form.description} onChange={(e) => set('description', e.target.value)} maxLength={2000} />
             </Field>
             <FileUpload
-              kind="product-image"
-              accept="image/*"
+              kind="public"
               label="Photo"
-              maxMb={10}
               className="sm:col-span-2"
               value={form.imageUrl}
-              onUploaded={(r) => set('imageUrl', r.url)}
+              onUploaded={(url) => set('imageUrl', url)}
               onClear={() => set('imageUrl', '')}
             />
             <label className="flex items-center gap-2.5 text-[14px] text-slate-700">

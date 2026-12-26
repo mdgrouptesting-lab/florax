@@ -9,9 +9,16 @@ import { EmptyState, Skeleton } from '@/components/ui';
 import { formatDate } from '@/lib/utils';
 
 export function FeedMedia({ post }: { post: FeedPost }) {
-  if (post.mediaType === 'video') {
+  if (post.mediaType === 'youtube') {
     return (
-      <video src={post.mediaUrl} controls preload="metadata" className="aspect-video w-full bg-ink-950" />
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(post.mediaUrl)}`}
+        title={post.caption.slice(0, 120) || 'Florax video'}
+        loading="lazy"
+        allow="encrypted-media; picture-in-picture"
+        allowFullScreen
+        className="aspect-video w-full border-0 bg-ink-950"
+      />
     );
   }
   if (post.mediaType === 'image') {

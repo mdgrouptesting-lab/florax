@@ -67,13 +67,11 @@ export default function AdminSettingsPage() {
           <Textarea {...bind('instructions')} />
         </Field>
         <FileUpload
-          kind="payment-qr"
-          accept="image/*"
+          kind="public"
           label="UPI QR code"
-          maxMb={5}
           className="sm:col-span-2"
           value={settings.qrImageUrl}
-          onUploaded={(r) => setSettings((s) => s && { ...s, qrImageUrl: r.url })}
+          onUploaded={(url) => setSettings((s) => s && { ...s, qrImageUrl: url })}
           onClear={() => setSettings({ ...settings, qrImageUrl: '' })}
         />
       </div>

@@ -4,10 +4,27 @@
       "collectionGroup": "products",
       "queryScope": "COLLECTION",
       "fields": [
-        { "fieldPath": "published", "order": "ASCENDING" },
-        { "fieldPath": "createdAt", "order": "DESCENDING" }
+        {
+          "fieldPath": "published",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "createdAt",
+          "order": "DESCENDING"
+        }
       ]
     }
   ],
-  "fieldOverrides": []
+  "fieldOverrides": [
+    {
+      "collectionGroup": "media",
+      "fieldPath": "data",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "paymentProofs",
+      "fieldPath": "data",
+      "indexes": []
+    }
+  ]
 }

@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import { doc, serverTimestamp, updateDoc } from 'firebase/firestore';
-import { ExternalLink, Package } from 'lucide-react';
+import { Package } from 'lucide-react';
 import { db } from '@/lib/firebase';
 import { watchAllOrders } from '@/lib/queries';
 import type { Order, OrderStatus } from '@/lib/types';
+import { PaymentProof } from '@/components/dashboard/PaymentProof';
 import { OrderStatusBadge } from '@/components/dashboard/OrderStatusBadge';
 import { useToast } from '@/components/providers/ToastProvider';
 import { Button, EmptyState, Input, Select, Skeleton } from '@/components/ui';
@@ -102,9 +103,7 @@ export default function AdminOrdersPage() {
               <div>
                 <dt className="text-[11px] font-bold uppercase tracking-wide text-slate-500">Payment proof</dt>
                 <dd className="mt-0.5">
-                  <a href={o.screenshotUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-brand-600 hover:underline">
-                    Open screenshot <ExternalLink size={13} />
-                  </a>
+                  <PaymentProof id={o.proofId} />
                 </dd>
               </div>
             </dl>

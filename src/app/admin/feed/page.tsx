@@ -5,33 +5,40 @@ import { addDoc, collection, deleteDoc, doc, serverTimestamp } from 'firebase/fi
 import { Newspaper, Send, Trash2 } from 'lucide-react';
 import { db } from '@/lib/firebase';
 import { watchFeed } from '@/lib/queries';
+import { deletePhoto } from '@/lib/upload';
+import { youtubeId } from '@/lib/youtube';
 import type { FeedPost } from '@/lib/types';
 import { FeedMedia } from '@/components/site/FeedList';
 import { useToast } from '@/components/providers/ToastProvider';
-import { Button, EmptyState, Field, Skeleton, Textarea } from '@/components/ui';
+import { Button, EmptyState, Field, Input, Skeleton, Textarea } from '@/components/ui';
 import { FileUpload } from '@/components/ui/FileUpload';
 import { formatDate } from '@/lib/utils';
-
-const EMPTY = { mediaUrl: '', mediaType: 'none' as FeedPost['mediaType'] };
 
 export default function AdminFeedPage() {
   const toast = useToast();
   const [posts, setPosts] = useState<FeedPost[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [caption, setCaption] = useState('');
-  const [media, setMedia] = useState(EMPTY);
+  const [photo, setPhoto] = useState('');
+  const [video, setVideo] = useState('');
   const [busy, setBusy] = useState(false);
 
   useEffect(() => watchFeed(setPosts, () => setFailed(true)), []);
 
   async function publish(e: React.FormEvent) {
     e.preventDefault();
-    if (!caption.trim() && !media.mediaUrl) return toast('Add a caption, photo or video first.', 'error');
+    const videoId = youtubeId(video);
+    if (video.trim() && !videoId) return toast('That is not a YouTube video link.', 'error');
+    if (!caption.trim() && !photo && !videoId) return toast('Add a caption, photo or video first.', 'error');
+    const media: Pick<FeedPost, 'mediaUrl' | 'mediaType'> = photo
+      ? { mediaUrl: photo, mediaType: 'image' }
+      : { mediaUrl: videoId ?? '', mediaType: videoId ? 'youtube' : 'none' };
     setBusy(true);
     try {
       await addDoc(collection(db, 'feed'), { caption: caption.trim(), ...media, createdAt: serverTimestamp() });
       setCaption('');
-      setMedia(EMPTY);
+      setPhoto('');
+      setVideo('');
       toast('Posted to the feed.', 'success');
     } catch {
       toast('Could not publish the post.', 'error');
@@ -44,6 +51,7 @@ export default function AdminFeedPage() {
     if (!window.confirm('Delete this post? This cannot be undone.')) return;
     try {
       await deleteDoc(doc(db, 'feed', p.id));
+      void deletePhoto(p.mediaUrl);
     } catch {
       toast('Could not delete the post.', 'error');
     }
@@ -53,16 +61,14 @@ export default function AdminFeedPage() {
     <div className="grid items-start gap-6 xl:grid-cols-[420px_1fr]">
       <form onSubmit={publish} className="surface space-y-5 p-6">
         <h2 className="text-lg font-bold text-slate-900">New post</h2>
-        <FileUpload
-          kind="feed-media"
-          accept="image/*,video/*"
-          label="Photo or video"
-          hint="Max 90 MB"
-          maxMb={90}
-          value={media.mediaUrl}
-          onUploaded={(r) => setMedia({ mediaUrl: r.url, mediaType: r.resourceType === 'video' ? 'video' : 'image' })}
-          onClear={() => setMedia(EMPTY)}
-        />
+        {!video && (
+          <FileUpload kind="public" label="Photo" value={photo} onUploaded={setPhoto} onClear={() => setPhoto('')} />
+        )}
+        {!photo && (
+          <Field label="Or a YouTube video link" hint="Upload the video to YouTube, then paste its link here.">
+            <Input value={video} onChange={(e) => setVideo(e.target.value)} placeholder="https://youtu.be/…" />
+          </Field>
+        )}
         <Field label="Caption">
           <Textarea value={caption} onChange={(e) => setCaption(e.target.value)} maxLength={2000} />
         </Field>

@@ -17,17 +17,17 @@ import { formatDate, formatINR } from '@/lib/utils';
 function Resubmit({ order }: { order: Order }) {
   const toast = useToast();
   const [utr, setUtr] = useState(order.utr);
-  const [url, setUrl] = useState('');
+  const [proofId, setProofId] = useState('');
   const [busy, setBusy] = useState(false);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!url) return toast('Please upload the payment screenshot.', 'error');
+    if (!proofId) return toast('Please upload the payment screenshot.', 'error');
     setBusy(true);
     try {
       await updateDoc(doc(db, 'orders', order.id), {
         utr: utr.trim().toUpperCase(),
-        screenshotUrl: url,
+        proofId,
         status: 'pending',
       });
       toast('Payment proof sent again.', 'success');
@@ -43,13 +43,11 @@ function Resubmit({ order }: { order: Order }) {
         <Input value={utr} onChange={(e) => setUtr(e.target.value)} required minLength={6} maxLength={40} className="font-mono uppercase" />
       </Field>
       <FileUpload
-        kind="payment-proof"
-        accept="image/*"
+        kind="proof"
         label="Payment screenshot *"
-        maxMb={10}
-        value={url}
-        onUploaded={(r) => setUrl(r.url)}
-        onClear={() => setUrl('')}
+        value={proofId}
+        onUploaded={setProofId}
+        onClear={() => setProofId('')}
       />
       <Button type="submit" loading={busy}>
         Send again

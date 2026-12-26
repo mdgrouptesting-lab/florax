@@ -11,9 +11,6 @@ const nextConfig = {
     FIREBASE_APP_ID: process.env.FIREBASE_APP_ID,
     FIREBASE_MEASUREMENT_ID: process.env.FIREBASE_MEASUREMENT_ID,
   },
-  images: {
-    remotePatterns: [{ protocol: 'https', hostname: 'res.cloudinary.com' }],
-  },
 };
 
 export default nextConfig;

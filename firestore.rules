@@ -46,6 +46,39 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
+    /* ------------------------------------------------------------ photos */
+
+    // A compressed JPEG as base64 text, small enough for one document.
+    function isPhoto() {
+      let p = request.resource.data;
+      return p.type == 'image/jpeg'
+        && isText(p.data, 100, 700000)
+        && p.createdAt == request.time;
+    }
+
+    // Products, feed and payment QR: public pictures, added by admins.
+    match /media/{mediaId} {
+      allow get: if true;
+      allow create: if isAdmin() && isPhoto()
+        && request.resource.data.keys().hasOnly(['data', 'type', 'createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    // Payment screenshots: private to the customer who sent them and admins.
+    match /paymentProofs/{proofId} {
+      allow get: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+      allow create: if signedIn() && isPhoto()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.keys().hasOnly(['data', 'type', 'createdAt', 'userId'])
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('blocked', false) == false;
+      allow delete: if isAdmin();
+    }
+
+    function ownsProof(proofId) {
+      return isText(proofId, 1, 40)
+        && get(/databases/$(database)/documents/paymentProofs/$(proofId)).data.userId == request.auth.uid;
+    }
+
     /* ------------------------------------------------------------ orders */
 
     // An order as a customer may write it: their own, pending, for a published
@@ -69,13 +102,12 @@ service cloud.firestore {
         && isText(o.phone, 6, 20)
         && isText(o.address, 5, 600)
         && isText(o.utr, 6, 40)
-        && isText(o.screenshotUrl, 10, 500)
-        && o.screenshotUrl.matches('https://res[.]cloudinary[.]com/.*')
+        && ownsProof(o.proofId)
         && isText(o.note, 0, 1000)
         && o.createdAt == request.time
         && o.keys().hasOnly(['userId', 'userEmail', 'productId', 'productName', 'unit',
              'unitPrice', 'quantity', 'amount', 'name', 'phone', 'address', 'gstin',
-             'utr', 'screenshotUrl', 'note', 'status', 'createdAt']);
+             'utr', 'proofId', 'note', 'status', 'createdAt']);
     }
 
     match /orders/{orderId} {
@@ -89,10 +121,9 @@ service cloud.firestore {
             && resource.data.status == 'rejected'
             && request.resource.data.status == 'pending'
             && request.resource.data.diff(resource.data).affectedKeys()
-                 .hasOnly(['status', 'utr', 'screenshotUrl'])
+                 .hasOnly(['status', 'utr', 'proofId'])
             && isText(request.resource.data.utr, 6, 40)
-            && isText(request.resource.data.screenshotUrl, 10, 500)
-            && request.resource.data.screenshotUrl.matches('https://res[.]cloudinary[.]com/.*'));
+            && ownsProof(request.resource.data.proofId));
 
       allow delete: if isAdmin();
     }

@@ -43,7 +43,7 @@ export interface Order {
   address: string;
   gstin: string;
   utr: string;
-  screenshotUrl: string;
+  proofId: string; // paymentProofs/<id>
   note: string;
   status: OrderStatus;
   adminNote?: string;
@@ -72,7 +72,7 @@ export interface FeedPost {
   id: string;
   caption: string;
   mediaUrl: string;
-  mediaType: 'image' | 'video' | 'none';
+  mediaType: 'image' | 'youtube' | 'none'; // youtube: mediaUrl holds the video id
   createdAt: number;
 }
 

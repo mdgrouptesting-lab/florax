@@ -36,7 +36,7 @@ export function Checkout({ productId }: { productId: string }) {
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [qtyText, setQtyText] = useState('1');
-  const [screenshotUrl, setScreenshotUrl] = useState('');
+  const [proofId, setProofId] = useState('');
   const [form, setForm] = useState({ name: '', phone: '', address: '', gstin: '', utr: '', note: '' });
 
   useEffect(() => {
@@ -101,7 +101,7 @@ export function Checkout({ productId }: { productId: string }) {
     e.preventDefault();
     if (!user || !product) return;
     if (!validQty) return toast(`Minimum quantity is ${product.minQuantity}.`, 'error');
-    if (!screenshotUrl) return toast('Please upload the payment screenshot.', 'error');
+    if (!proofId) return toast('Please upload the payment screenshot.', 'error');
 
     setBusy(true);
     try {
@@ -119,7 +119,7 @@ export function Checkout({ productId }: { productId: string }) {
         address: form.address.trim(),
         gstin: form.gstin.trim().toUpperCase(),
         utr: form.utr.trim().toUpperCase(),
-        screenshotUrl,
+        proofId,
         note: form.note.trim(),
         status: 'pending',
         createdAt: serverTimestamp(),
@@ -263,14 +263,11 @@ export function Checkout({ productId }: { productId: string }) {
                       />
                     </Field>
                     <FileUpload
-                      kind="payment-proof"
-                      accept="image/*"
+                      kind="proof"
                       label="Payment screenshot *"
-                      hint="PNG or JPG, max 10 MB"
-                      maxMb={10}
-                      value={screenshotUrl}
-                      onUploaded={(r) => setScreenshotUrl(r.url)}
-                      onClear={() => setScreenshotUrl('')}
+                      value={proofId}
+                      onUploaded={setProofId}
+                      onClear={() => setProofId('')}
                     />
                     <Field label="Note (optional)">
                       <Textarea {...bind('note')} maxLength={1000} className="min-h-20" />

@@ -10,9 +10,9 @@ Firebase (project `florax-pipes`) for login, data and photos.
 | `/`, `/about` | Home and company information |
 | `/products`, `/checkout/[productId]` | Catalogue and purchase with UPI or bank transfer proof |
 | `/dealer` | Dealer application form |
-| `/feed` | Photos, videos and updates |
+| `/offers` | Upcoming offers |
 | `/dashboard` | Customer's orders and status |
-| `/admin` | Orders, products, dealers, feed uploads, payment settings |
+| `/admin` | Orders, products, dealers, requests, offers, payment settings |
 
 ## Run
 
@@ -41,4 +41,4 @@ the amount.
 
 Photos are compressed in the browser and stored in Firestore: public ones in `media` (served by
 `/api/media/<id>`), payment screenshots in `paymentProofs`, readable only by their sender and
-admins. Videos in the feed are YouTube links.
+admins. Offer videos are YouTube links.

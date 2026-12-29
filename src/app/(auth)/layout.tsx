@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { Logo } from '@/components/site/Logo';
 import { ContourField } from '@/components/site/ContourField';
 
@@ -10,6 +11,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <div className="flex flex-col px-5 py-8 sm:px-10">
         <div className="flex items-center justify-between">
           <Logo />
+          <ThemeToggle className="ml-auto mr-3 text-slate-600 hover:bg-slate-100" />
           <Link href="/" className="flex items-center gap-1.5 text-[13px] font-medium text-slate-500 transition hover:text-brand-600">
             <ArrowLeft size={14} /> Back to site
           </Link>

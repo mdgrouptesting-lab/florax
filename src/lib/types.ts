@@ -86,11 +86,14 @@ export interface Booking {
   createdAt: number;
 }
 
-export interface FeedPost {
+export interface Offer {
   id: string;
-  caption: string;
+  title: string;
+  details: string;
+  validUntil: string; // yyyy-mm-dd, '' for no end date
   mediaUrl: string;
   mediaType: 'image' | 'youtube' | 'none'; // youtube: mediaUrl holds the video id
+  published: boolean;
   createdAt: number;
 }
 

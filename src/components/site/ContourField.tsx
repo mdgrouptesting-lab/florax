@@ -13,7 +13,7 @@ in vec2 a; void main() { gl_Position = vec4(a, 0., 1.); }`;
 const FRAGMENT = `#version 300 es
 precision highp float;
 precision highp int;
-uniform vec2 uRes; uniform vec2 uMouse; uniform float uTime; uniform float uScroll;
+uniform vec2 uRes; uniform vec2 uMouse; uniform float uTime; uniform float uScroll; uniform float uDark;
 out vec4 color;
 
 // Integer hash (pcg3d): exact, so neighbouring cells always agree on a corner.
@@ -46,6 +46,11 @@ void main() {
   c = mix(c, vec3(.80, .92, .95), .65 * glow(p, vec2(edge.x * .9, edge.y * .7), .5));
   c = mix(c, vec3(.88, .96, .84), .50 * glow(p, vec2(-edge.x * .05, -edge.y * .55) + .08 * sin(t * .19 + 2.), .42));
 
+  vec3 night = vec3(.067, .094, .059)
+    + vec3(.07, .17, .04) * glow(p, vec2(-edge.x * .85, edge.y * .8) + .06 * sin(t * .3), .6)
+    + vec3(.05, .13, .05) * glow(p, vec2(edge.x * .8, -edge.y * .65) + .07 * cos(t * .23), .6);
+  c = mix(c, night, uDark);
+
   vec2 q = p + vec2(0., -uScroll * .35);
   float f = noise(vec3(q * 1.9, t * .055)) + .35 * noise(vec3(q * 3.6 + 7., t * .07));
   f += .22 * exp(-dot(p - uMouse, p - uMouse) * 16.);
@@ -54,7 +59,7 @@ void main() {
   float d = abs(fract(v - .5) - .5) / max(w, 1e-5);
   // Fade where the field is almost flat, otherwise a line turns into a blot.
   float line = (1. - smoothstep(.35, 1.35, d)) * smoothstep(.6, 3., w * unit);
-  c = mix(c, vec3(.27, .52, .20), line * .26);
+  c = mix(c, mix(vec3(.27, .52, .20), vec3(.45, .75, .34), uDark), line * .26);
   color = vec4(c, 1.);
 }`;
 
@@ -92,6 +97,8 @@ export function ContourField({ className }: { className?: string }) {
     const uMouse = uniform('uMouse');
     const uTime = uniform('uTime');
     const uScroll = uniform('uScroll');
+    const uDark = uniform('uDark');
+    const root = document.documentElement;
 
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const target = { x: 9, y: 9 };
@@ -108,6 +115,7 @@ export function ContourField({ className }: { className?: string }) {
       gl.uniform2f(uMouse, mouse.x, mouse.y);
       gl.uniform1f(uTime, still ? 12 : 12 + now / 1000);
       gl.uniform1f(uScroll, still ? 0 : window.scrollY / window.innerHeight);
+      gl.uniform1f(uDark, root.classList.contains('dark') ? 1 : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
 
@@ -139,6 +147,9 @@ export function ContourField({ className }: { className?: string }) {
     });
     inView.observe(canvas);
 
+    const theme = new MutationObserver(() => draw(performance.now()));
+    theme.observe(root, { attributeFilter: ['class'] });
+
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
       const box = canvas.getBoundingClientRect();
@@ -154,6 +165,7 @@ export function ContourField({ className }: { className?: string }) {
       cancelAnimationFrame(frame);
       resize.disconnect();
       inView.disconnect();
+      theme.disconnect();
       window.removeEventListener('pointermove', onMove);
     };
   }, []);

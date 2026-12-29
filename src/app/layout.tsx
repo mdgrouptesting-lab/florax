@@ -17,7 +17,11 @@ export const viewport: Viewport = { themeColor: '#2b661a' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={dmSans.variable}>
+    <html lang="en" className={dmSans.variable} suppressHydrationWarning>
+      <head>
+        {/* Before first paint, so a dark page never flashes white. */}
+        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}" }} />
+      </head>
       <body className="min-h-screen">
         <AuthProvider>
           <ToastProvider>{children}</ToastProvider>

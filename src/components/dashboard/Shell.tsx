@@ -7,6 +7,7 @@ import { ArrowLeft, LogOut, Menu, ShieldAlert, X } from 'lucide-react';
 import { useAuth } from '@/components/providers/AuthProvider';
 import { Logo } from '@/components/site/Logo';
 import { Button, LinkButton, PageLoader } from '@/components/ui';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { cn, initials } from '@/lib/utils';
 
 export interface NavLink {
@@ -50,10 +51,10 @@ export function DashboardShell({
     return (
       <div className="grid min-h-screen place-items-center px-5">
         <div className="surface max-w-md p-9 text-center">
-          <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-rose-50 text-rose-600 dark:bg-rose-950/50">
+          <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-rose-50 text-rose-600">
             <ShieldAlert size={26} />
           </span>
-          <h1 className="mt-5 font-display text-xl font-bold text-slate-900 dark:text-white">
+          <h1 className="mt-5 font-display text-xl font-bold text-slate-900">
             Admin access required
           </h1>
           <p className="mt-2 text-[14px] text-slate-500">
@@ -76,11 +77,11 @@ export function DashboardShell({
 
   const sidebar = (
     <div className="flex h-full flex-col">
-      <div className="flex h-16 items-center justify-between border-b border-slate-200 px-5 dark:border-slate-800">
+      <div className="flex h-16 items-center justify-between border-b border-slate-200 px-5">
         <Logo />
         <button
           onClick={() => setOpen(false)}
-          className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 lg:hidden dark:hover:bg-slate-800"
+          className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 lg:hidden"
           aria-label="Close menu"
         >
           <X size={18} />
@@ -96,7 +97,7 @@ export function DashboardShell({
               'flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[14px] font-medium transition',
               isActive(l)
                 ? 'bg-brand-600 text-white shadow-lift'
-                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-white',
+                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
             )}
           >
             <l.icon size={17} className="shrink-0" />
@@ -105,7 +106,7 @@ export function DashboardShell({
               <span
                 className={cn(
                   'rounded-full px-2 py-0.5 text-[11px] font-bold',
-                  isActive(l) ? 'bg-white/20 text-white' : 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300',
+                  isActive(l) ? 'bg-white/20 text-white' : 'bg-rose-100 text-rose-700',
                 )}
               >
                 {l.badge}
@@ -115,16 +116,16 @@ export function DashboardShell({
         ))}
       </nav>
 
-      <div className="border-t border-slate-200 p-3 dark:border-slate-800">
+      <div className="border-t border-slate-200 p-3">
         <Link
           href="/"
-          className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium text-slate-500 transition hover:bg-slate-100 dark:hover:bg-slate-800/70"
+          className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium text-slate-500 transition hover:bg-slate-100"
         >
           <ArrowLeft size={16} /> Back to website
         </Link>
         <button
           onClick={() => logout()}
-          className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium text-rose-600 transition hover:bg-rose-50 dark:hover:bg-rose-950/40"
+          className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium text-rose-600 transition hover:bg-rose-50"
         >
           <LogOut size={16} /> Sign out
         </button>
@@ -133,9 +134,9 @@ export function DashboardShell({
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-ink-950">
+    <div className="min-h-screen bg-slate-50">
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-slate-200 bg-white lg:block dark:border-slate-800 dark:bg-slate-900/60">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-slate-200 bg-white lg:block">
         {sidebar}
       </aside>
 
@@ -143,7 +144,7 @@ export function DashboardShell({
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-ink-950/50 backdrop-blur-sm" onClick={() => setOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 w-72 bg-white shadow-2xl dark:bg-slate-900">
+          <aside className="absolute inset-y-0 left-0 w-72 bg-white shadow-2xl">
             {sidebar}
           </aside>
         </div>
@@ -151,7 +152,7 @@ export function DashboardShell({
 
       <div className="lg:pl-64">
         {/* Topbar */}
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b border-slate-200 bg-white/85 px-5 backdrop-blur-xl dark:border-slate-800 dark:bg-ink-950/85">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b border-slate-200 bg-white/85 px-5 backdrop-blur-xl">
           <Button
             variant="ghost"
             size="sm"
@@ -162,13 +163,14 @@ export function DashboardShell({
             <Menu size={20} />
           </Button>
 
-          <h1 className="flex-1 truncate font-display text-[17px] font-bold text-slate-900 dark:text-white">
+          <h1 className="flex-1 truncate font-display text-[17px] font-bold text-slate-900">
             {title}
           </h1>
 
           <div className="flex items-center gap-2.5">
+            <ThemeToggle className="text-slate-600 hover:bg-slate-100" />
             {isAdmin && (
-              <span className="hidden rounded-full border border-brand-200 bg-brand-50 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-brand-700 sm:inline dark:border-brand-900 dark:bg-brand-950/60 dark:text-brand-300">
+              <span className="hidden rounded-full border border-brand-200 bg-brand-50 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-brand-700 sm:inline">
                 Admin
               </span>
             )}
@@ -176,7 +178,7 @@ export function DashboardShell({
               {initials(profile?.name || user.displayName)}
             </span>
             <div className="hidden sm:block">
-              <p className="max-w-32 truncate text-[13px] font-semibold text-slate-900 dark:text-white">
+              <p className="max-w-32 truncate text-[13px] font-semibold text-slate-900">
                 {profile?.name || 'Customer'}
               </p>
               <p className="max-w-32 truncate text-[11.5px] text-slate-500">{profile?.email}</p>

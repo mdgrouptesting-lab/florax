@@ -3,24 +3,8 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --bg: 255 255 255;
-    --fg: 15 23 42;
-    --muted: 100 116 139;
-    --card: 255 255 255;
-    --border: 226 232 240;
-  }
-
-  .dark {
-    --bg: 6 10 20;
-    --fg: 237 241 248;
-    --muted: 148 163 184;
-    --card: 12 18 32;
-    --border: 30 41 59;
-  }
-
   * {
-    @apply border-slate-200 dark:border-slate-800;
+    @apply border-slate-200;
   }
 
   html {
@@ -28,9 +12,7 @@
   }
 
   body {
-    background-color: rgb(var(--bg));
-    color: rgb(var(--fg));
-    @apply font-sans antialiased;
+    @apply bg-white font-sans text-slate-900 antialiased;
     text-rendering: optimizeLegibility;
   }
 
@@ -45,15 +27,15 @@
 
 @layer components {
   .surface {
-    @apply rounded-3xl border border-slate-200 bg-white shadow-soft dark:border-slate-800 dark:bg-slate-900/60;
+    @apply rounded-3xl border border-slate-200 bg-white shadow-soft;
   }
 
   .muted {
-    @apply text-slate-500 dark:text-slate-400;
+    @apply text-slate-500;
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-700 dark:border-brand-900 dark:bg-brand-950/60 dark:text-brand-300;
+    @apply inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-700;
   }
 
   .link-underline {
@@ -61,11 +43,11 @@
   }
 
   .prose-site :where(p) {
-    @apply mb-4 leading-relaxed text-slate-600 dark:text-slate-300;
+    @apply mb-4 leading-relaxed text-slate-600;
   }
 
   .prose-site :where(h3) {
-    @apply mb-3 mt-8 text-xl font-semibold text-slate-900 dark:text-white;
+    @apply mb-3 mt-8 text-xl font-semibold text-slate-900;
   }
 
   .prose-site :where(ul) {

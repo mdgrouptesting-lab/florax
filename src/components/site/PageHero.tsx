@@ -16,7 +16,7 @@ export function PageHero({ title, subtitle, crumbs = [] }: { title: string; subt
       </div>
       <div className="container py-14 text-center sm:py-20">
         <nav aria-label="Breadcrumb">
-          <ol className="inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-white bg-white/85 px-4 py-1.5 text-[12.5px] font-medium text-slate-600 shadow-sm">
+          <ol className="inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-white/85 px-4 py-1.5 text-[12.5px] font-medium text-slate-600 shadow-sm">
             <li>
               <Link href="/" className="transition hover:text-brand-700">
                 Home

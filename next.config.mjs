@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  redirects: async () => [
+    { source: '/feed', destination: '/offers', permanent: true },
+    { source: '/admin/feed', destination: '/admin/offers', permanent: true },
+  ],
   // Plain FIREBASE_* names from .env.local, exposed to browser code at build time.
   env: {
     FIREBASE_API_KEY: process.env.FIREBASE_API_KEY,

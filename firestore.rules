@@ -56,7 +56,7 @@ service cloud.firestore {
         && p.createdAt == request.time;
     }
 
-    // Products, feed and payment QR: public pictures, added by admins.
+    // Products, offers and payment QR: public pictures, added by admins.
     match /media/{mediaId} {
       allow get: if true;
       allow create: if isAdmin() && isPhoto()
@@ -172,9 +172,9 @@ service cloud.firestore {
       allow read, update, delete: if isAdmin();
     }
 
-    /* -------------------------------------------------------------- feed */
-    match /feed/{postId} {
-      allow read: if true;
+    /* ------------------------------------------------------------ offers */
+    match /offers/{offerId} {
+      allow read: if resource.data.published == true || isAdmin();
       allow write: if isAdmin();
     }
 

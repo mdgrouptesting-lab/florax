@@ -13,7 +13,7 @@ import {
   type Query,
 } from 'firebase/firestore';
 import { db, isFirebaseConfigured } from '@/lib/firebase';
-import type { Booking, DealerApplication, FeedPost, Order, PaymentSettings, Product } from '@/lib/types';
+import type { Booking, DealerApplication, Offer, Order, PaymentSettings, Product } from '@/lib/types';
 
 /** Firestore Timestamp | number | undefined -> epoch millis */
 export function toMillis(value: unknown): number {
@@ -100,8 +100,18 @@ export async function fetchWhatsApp(): Promise<string> {
   return (snap.data()?.whatsapp as string | undefined) ?? '';
 }
 
-export const watchFeed = (cb: (l: FeedPost[]) => void, onError?: () => void) =>
-  watchList<FeedPost>(() => query(collection(db, 'feed'), orderBy('createdAt', 'desc')), cb, onError);
+/** True once the offer's last day is over, in the visitor's own time zone. */
+export const isExpired = (o: Offer) => !!o.validUntil && o.validUntil < new Date().toLocaleDateString('en-CA');
+
+export const watchLiveOffers = (cb: (l: Offer[]) => void, onError?: () => void) =>
+  watchList<Offer>(
+    () => query(collection(db, 'offers'), where('published', '==', true)),
+    (list) => cb(list.filter((o) => !isExpired(o)).sort((a, b) => b.createdAt - a.createdAt)),
+    onError,
+  );
+
+export const watchAllOffers = (cb: (l: Offer[]) => void, onError?: () => void) =>
+  watchList<Offer>(() => query(collection(db, 'offers'), orderBy('createdAt', 'desc')), cb, onError);
 
 export const DEFAULT_PAYMENT_SETTINGS: PaymentSettings = {
   upiId: '',

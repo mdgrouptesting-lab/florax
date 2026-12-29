@@ -196,7 +196,7 @@ export function Checkout({ productId }: { productId: string }) {
                   <Step n={2} title={`Pay ${formatINR(amount)}`} />
                   <p className="mt-3 text-[14px] leading-relaxed text-slate-600">{settings.instructions}</p>
                   <div className="mt-6 grid gap-6 sm:grid-cols-[200px_1fr]">
-                    <div className="rounded-2xl border border-slate-200 bg-white p-3">
+                    <div className="rounded-2xl border border-slate-200 bg-[#fff] p-3">
                       <div className="relative grid aspect-square place-items-center overflow-hidden rounded-xl bg-slate-50">
                         {settings.qrImageUrl ? (
                           <Image src={settings.qrImageUrl} alt="UPI payment QR code" fill sizes="200px" className="object-contain" />
@@ -241,7 +241,7 @@ export function Checkout({ productId }: { productId: string }) {
                       {upiLink && (
                         <a
                           href={upiLink}
-                          className="flex items-center justify-center gap-2 rounded-xl bg-ink-900 px-4 py-3 text-[13.5px] font-semibold text-white sm:hidden"
+                          className="flex items-center justify-center gap-2 rounded-xl bg-brand-800 px-4 py-3 text-[13.5px] font-semibold text-white sm:hidden"
                         >
                           <Smartphone size={16} /> Open UPI app
                         </a>

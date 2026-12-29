@@ -21,11 +21,11 @@ const VARIANTS: Record<Variant, string> = {
   primary:
     'bg-gradient-to-r from-brand-600 to-brand-700 text-white shadow-lift hover:from-brand-700 hover:to-brand-800 focus-visible:outline-brand-600',
   secondary:
-    'bg-ink-900 text-white hover:bg-ink-800 focus-visible:outline-ink-900 dark:bg-white dark:text-ink-900 dark:hover:bg-slate-200',
+    'bg-brand-800 text-white hover:bg-brand-900 focus-visible:outline-brand-800',
   outline:
-    'border border-slate-300 bg-white/80 text-slate-800 hover:border-brand-400 hover:text-brand-700 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-200 dark:hover:text-white',
+    'border border-slate-300 bg-white/80 text-slate-800 hover:border-brand-400 hover:text-brand-700',
   ghost:
-    'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800/70',
+    'text-slate-700 hover:bg-slate-100',
   danger: 'bg-rose-600 text-white hover:bg-rose-700 focus-visible:outline-rose-600',
   success: 'bg-emerald-600 text-white hover:bg-emerald-700 focus-visible:outline-emerald-600',
 };
@@ -106,7 +106,7 @@ const fieldBase =
   'w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition ' +
   'focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15 ' +
   'disabled:cursor-not-allowed disabled:bg-slate-50 ' +
-  'dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-100 dark:placeholder:text-slate-500 dark:disabled:bg-slate-900';
+  '';
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(
   function Input({ className, ...props }, ref) {
@@ -147,7 +147,7 @@ export function Field({
 }) {
   return (
     <label className={cn('block space-y-1.5', className)}>
-      <span className="text-[13px] font-medium text-slate-700 dark:text-slate-300">
+      <span className="text-[13px] font-medium text-slate-700">
         {label}
         {required && <span className="ml-0.5 text-rose-500">*</span>}
       </span>
@@ -170,13 +170,13 @@ export function Badge({
   className?: string;
 }) {
   const tones = {
-    brand: 'bg-brand-50 text-brand-700 border-brand-200 dark:bg-brand-950/60 dark:text-brand-300 dark:border-brand-900',
-    amber: 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-900',
+    brand: 'bg-brand-50 text-brand-700 border-brand-200',
+    amber: 'bg-amber-50 text-amber-800 border-amber-200',
     green:
-      'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-900',
-    red: 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-900',
+      'bg-emerald-50 text-emerald-700 border-emerald-200',
+    red: 'bg-rose-50 text-rose-700 border-rose-200',
     slate:
-      'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800/70 dark:text-slate-300 dark:border-slate-700',
+      'bg-slate-100 text-slate-700 border-slate-200',
   } as const;
 
   return (
@@ -232,11 +232,11 @@ export function SectionHeading({
       )}
     >
       {eyebrow && <span className="eyebrow mb-4">{eyebrow}</span>}
-      <h2 className="text-balance text-3xl font-bold leading-tight text-slate-900 sm:text-4xl dark:text-white">
+      <h2 className="text-balance text-3xl font-bold leading-tight text-slate-900 sm:text-4xl">
         {title}
       </h2>
       {description && (
-        <p className="mt-4 text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">
+        <p className="mt-4 text-[15px] leading-relaxed text-slate-600">
           {description}
         </p>
       )}
@@ -273,13 +273,13 @@ export function EmptyState({
   return (
     <div className="surface flex flex-col items-center gap-3 px-6 py-14 text-center">
       {icon && (
-        <div className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand-600 dark:bg-brand-950/60">
+        <div className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand-600">
           {icon}
         </div>
       )}
-      <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{title}</h3>
+      <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
       {description && (
-        <p className="max-w-sm text-sm text-slate-500 dark:text-slate-400">{description}</p>
+        <p className="max-w-sm text-sm text-slate-500">{description}</p>
       )}
       {action}
     </div>
@@ -290,9 +290,9 @@ export function Skeleton({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        'relative overflow-hidden rounded-xl bg-slate-200/70 dark:bg-slate-800/70',
+        'relative overflow-hidden rounded-xl bg-slate-200/70',
         'after:absolute after:inset-0 after:-translate-x-full after:animate-shimmer',
-        'after:bg-gradient-to-r after:from-transparent after:via-white/50 after:to-transparent dark:after:via-white/10',
+        'after:bg-gradient-to-r after:from-transparent after:via-[rgb(var(--surface)/.5)] after:to-transparent',
         className,
       )}
     />

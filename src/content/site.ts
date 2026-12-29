@@ -20,7 +20,7 @@ export const nav = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
   { label: 'Products', href: '/products' },
-  { label: 'Feed', href: '/feed' },
+  { label: 'Upcoming Offers', href: '/offers' },
   { label: 'Become a Dealer', href: '/dealer' },
 ];
 

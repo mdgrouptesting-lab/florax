@@ -7,7 +7,7 @@ import { auth, db } from '@/lib/firebase';
  * Photos are stored in Firestore, whose documents hold at most 1 MB, so each
  * one is resized and compressed in the browser first.
  *
- * public: products, feed and payment QR. Admins write, anyone reads via /api/media/<id>.
+ * public: products, offers and payment QR. Admins write, anyone reads via /api/media/<id>.
  * proof:  payment screenshots. Only the customer who sent it and admins can read it.
  */
 export type UploadKind = 'public' | 'proof';

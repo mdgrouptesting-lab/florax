@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Handshake, Newspaper } from 'lucide-react';
+import { ArrowRight, BadgePercent, Handshake } from 'lucide-react';
 import { ContourField } from '@/components/site/ContourField';
 import { EnquiryButton } from '@/components/site/EnquiryButton';
 import { ProductGrid } from '@/components/site/ProductGrid';
@@ -133,12 +133,12 @@ export default function HomePage() {
           </div>
         </article>
         <article className="flex flex-col items-start rounded-3xl bg-water-100 p-8 sm:flex-row sm:gap-6 lg:col-span-2">
-          <Newspaper size={34} className="mb-5 shrink-0 text-water-700" />
+          <BadgePercent size={34} className="mb-5 shrink-0 text-water-700" />
           <div>
-            <h2 className="text-[26px] font-bold leading-tight text-slate-900">See what we are working on</h2>
-            <p className="mt-2 text-[16px] leading-relaxed text-slate-700">Photos, videos and news from our own team.</p>
-            <LinkButton href="/feed" variant="outline" className="mt-5">
-              Open the feed
+            <h2 className="text-[26px] font-bold leading-tight text-slate-900">Upcoming offers</h2>
+            <p className="mt-2 text-[16px] leading-relaxed text-slate-700">See the offers running now and coming next.</p>
+            <LinkButton href="/offers" variant="outline" className="mt-5">
+              See all offers
             </LinkButton>
           </div>
         </article>

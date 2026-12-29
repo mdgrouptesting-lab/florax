@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ArrowRight, LayoutDashboard, Menu, X } from 'lucide-react';
 import { useAuth } from '@/components/providers/AuthProvider';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { nav } from '@/content/site';
 import { cn } from '@/lib/utils';
 import { Logo } from './Logo';
@@ -40,9 +41,7 @@ export function SiteHeader() {
           scrolled ? 'shadow-[0_14px_40px_-16px_rgba(22,50,14,.55)]' : 'shadow-sm',
         )}
       >
-        <span className="flex h-12 items-center rounded-full bg-white px-4">
-          <Logo />
-        </span>
+        <Logo />
 
         <nav className="hidden items-center gap-1 lg:flex">
           {nav.map((l) => (
@@ -50,7 +49,7 @@ export function SiteHeader() {
               key={l.href}
               href={l.href}
               className={cn(
-                'rounded-full px-3.5 py-2 text-[14.5px] font-medium transition',
+                'whitespace-nowrap rounded-full px-2.5 py-2 text-[14.5px] font-medium transition xl:px-3.5',
                 isActive(l.href)
                   ? 'bg-white text-brand-800'
                   : 'text-white hover:bg-white/15',
@@ -62,6 +61,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
+          <ThemeToggle className="text-white hover:bg-white/15" />
           <Link
             href={account.href}
             className="inline-flex h-10 items-center gap-2 rounded-full px-4 text-[14px] font-semibold text-white transition hover:bg-white/15"
@@ -77,6 +77,7 @@ export function SiteHeader() {
           </Link>
         </div>
 
+        <ThemeToggle className="-mr-4 ml-auto text-white hover:bg-white/15 lg:hidden" />
         <button
           onClick={() => setOpen((v) => !v)}
           className="grid h-11 w-11 place-items-center rounded-full bg-white text-brand-800 lg:hidden"

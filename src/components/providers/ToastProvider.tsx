@@ -50,11 +50,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               className={cn(
                 'pointer-events-auto flex items-start gap-3 rounded-xl border p-3.5 shadow-lift backdrop-blur animate-fade-up',
                 t.kind === 'success' &&
-                  'border-emerald-200 bg-emerald-50/95 text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-100',
+                  'border-emerald-200 bg-emerald-50/95 text-emerald-900',
                 t.kind === 'error' &&
-                  'border-rose-200 bg-rose-50/95 text-rose-900 dark:border-rose-900 dark:bg-rose-950/80 dark:text-rose-100',
+                  'border-rose-200 bg-rose-50/95 text-rose-900',
                 t.kind === 'info' &&
-                  'border-brand-200 bg-white/95 text-slate-900 dark:border-brand-900 dark:bg-slate-900/90 dark:text-slate-100',
+                  'border-brand-200 bg-white/95 text-slate-900',
               )}
             >
               <Icon className="mt-0.5 shrink-0" size={18} />

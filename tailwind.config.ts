@@ -1,4 +1,63 @@
 import type { Config } from 'tailwindcss';
+import colors from 'tailwindcss/colors';
+import plugin from 'tailwindcss/plugin';
+
+/*
+ * Dark mode swaps CSS variables, so components need no dark: classes.
+ * Neutrals flip completely. In coloured palettes only the pale tints (50-200)
+ * and the dark text shades (600-950) flip; solid colours stay the same.
+ */
+type Scale = Record<string, string>;
+
+const scale = (hexes: string): Scale =>
+  Object.fromEntries([50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((k, i) => [k, `#${hexes.split(' ')[i]}`]));
+
+// From the FlowRax logo: green leads, the water blue is an accent.
+const brand = scale('f1faec def3d3 bfe7aa 95d576 6cbd49 4aa329 37831d 2b661a 26511a 1c3f14 0e260a');
+const water = scale('eef6ff d9eafd b5d6fb 82b9f5 4794ea 1c74d8 0f5cba 0d4a98 0f3d7c 0e2f60 081c3d');
+const slateDark = scale('171f14 1c2618 2b3825 40503a 7c8a75 9aa893 b9c5b3 d3dccf e5ebe2 f3f7f1 ffffff');
+
+const PALETTES: Record<string, Scale> = {
+  brand,
+  water,
+  amber: colors.amber,
+  emerald: colors.emerald,
+  rose: colors.rose,
+  red: colors.red,
+};
+const TINTS: Record<string, string> = { 50: '950', 100: '900', 200: '800' };
+const TEXTS: Record<string, string> = { 600: '400', 700: '300', 800: '200', 900: '100', 950: '50' };
+
+const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(' ');
+const use = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
+
+const light: Scale = { '--surface': '255 255 255' };
+const dark: Scale = { '--surface': '17 24 15' };
+const slate: Scale = {};
+const tinted: Record<string, Scale> = {};
+const text: Record<string, Scale> = {};
+
+for (const shade of Object.keys(slateDark)) {
+  light[`--slate-${shade}`] = rgb((colors.slate as Scale)[shade]);
+  dark[`--slate-${shade}`] = rgb(slateDark[shade]);
+  slate[shade] = use(`slate-${shade}`);
+}
+for (const [name, palette] of Object.entries(PALETTES)) {
+  tinted[name] = { ...palette };
+  text[name] = {};
+  for (const [from, to] of Object.entries(TINTS)) {
+    light[`--${name}-${from}`] = rgb(palette[from]);
+    dark[`--${name}-${from}`] = rgb(palette[to]);
+    tinted[name][from] = use(`${name}-${from}`);
+    // Pale text sits on solid colours, which do not flip.
+    text[name][from] = palette[from];
+  }
+  for (const [from, to] of Object.entries(TEXTS)) {
+    light[`--${name}-text-${from}`] = rgb(palette[from]);
+    dark[`--${name}-text-${from}`] = rgb(palette[to]);
+    text[name][from] = use(`${name}-text-${from}`);
+  }
+}
 
 const config: Config = {
   darkMode: 'class',
@@ -10,34 +69,9 @@ const config: Config = {
       screens: { '2xl': '1280px' },
     },
     extend: {
-      // From the FlowRax logo: green leads, the water blue is an accent.
       colors: {
-        brand: {
-          50: '#f1faec',
-          100: '#def3d3',
-          200: '#bfe7aa',
-          300: '#95d576',
-          400: '#6cbd49',
-          500: '#4aa329',
-          600: '#37831d',
-          700: '#2b661a',
-          800: '#26511a',
-          900: '#1c3f14',
-          950: '#0e260a',
-        },
-        water: {
-          50: '#eef6ff',
-          100: '#d9eafd',
-          200: '#b5d6fb',
-          300: '#82b9f5',
-          400: '#4794ea',
-          500: '#1c74d8',
-          600: '#0f5cba',
-          700: '#0d4a98',
-          800: '#0f3d7c',
-          900: '#0e2f60',
-          950: '#081c3d',
-        },
+        ...tinted,
+        slate,
         ink: {
           50: '#f4f8f2',
           100: '#e6eee2',
@@ -52,6 +86,9 @@ const config: Config = {
           950: '#0c140a',
         },
       },
+      textColor: text,
+      // Only backgrounds: white text and white borders stay white.
+      backgroundColor: { white: use('surface') },
       fontFamily: {
         sans: ['var(--font-sans)', 'DM Sans', 'system-ui', 'sans-serif'],
         display: ['var(--font-sans)', 'DM Sans', 'system-ui', 'sans-serif'],
@@ -92,7 +129,7 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [plugin(({ addBase }) => addBase({ ':root': light, '.dark': { ...dark, 'color-scheme': 'dark' } }))],
 };
 
 export default config;

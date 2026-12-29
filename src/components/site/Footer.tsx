@@ -23,7 +23,7 @@ export function Footer() {
       <div className="-mt-px bg-brand-800">
         <div className="container grid gap-12 pb-10 pt-8 md:grid-cols-[1.6fr_1fr_1.2fr]">
           <div>
-            <span className="inline-block rounded-2xl bg-white px-5 py-3.5">
+            <span className="inline-block rounded-2xl bg-[#fff] px-5 py-3.5">
               <Image src="/brand/logo.png" width={1154} height={377} alt={site.legalName} sizes="220px" className="h-16 w-auto" />
             </span>
             <p className="mt-5 max-w-xs text-[20px] font-semibold leading-snug text-white">Better flow, greener tomorrow</p>

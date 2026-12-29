@@ -2,53 +2,26 @@
 
 import Image from 'next/image';
 import { useEffect, useMemo, useState } from 'react';
-import { PackageOpen, Search, ShoppingCart } from 'lucide-react';
+import { Search, ShoppingCart } from 'lucide-react';
 import { watchPublishedProducts } from '@/lib/queries';
 import type { Product } from '@/lib/types';
-import { Badge, EmptyState, Input, LinkButton, Select, Skeleton } from '@/components/ui';
+import { Badge, EmptyState, Input, LinkButton, Select } from '@/components/ui';
 import { formatINR } from '@/lib/utils';
-import { PipesGraphic } from './PipeGraphics';
 
-export function ProductGrid({ limit }: { limit?: number }) {
+/** Products with a price that an admin has published. Shows nothing until there is one. */
+export function ProductGrid({ limit, title, className }: { limit?: number; title: string; className?: string }) {
   const [products, setProducts] = useState<Product[] | null>(null);
-  const [failed, setFailed] = useState(false);
   const [q, setQ] = useState('');
   const [category, setCategory] = useState('');
 
-  useEffect(() => watchPublishedProducts(setProducts, () => setFailed(true)), []);
+  useEffect(() => watchPublishedProducts(setProducts, () => setProducts([])), []);
 
   const categories = useMemo(
     () => [...new Set((products ?? []).map((p) => p.category))].sort(),
     [products],
   );
 
-  if (failed) {
-    return (
-      <EmptyState
-        icon={<PackageOpen size={22} />}
-        title="Products could not be loaded"
-        description="Please check your connection and refresh the page."
-      />
-    );
-  }
-  if (!products) {
-    return (
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {[0, 1, 2].map((i) => (
-          <Skeleton key={i} className="h-80" />
-        ))}
-      </div>
-    );
-  }
-  if (products.length === 0) {
-    return (
-      <EmptyState
-        icon={<PackageOpen size={22} />}
-        title="Products are coming soon"
-        description="Our pipe range will be listed here shortly."
-      />
-    );
-  }
+  if (!products?.length) return null;
 
   const needle = q.trim().toLowerCase();
   const visible = products
@@ -57,7 +30,8 @@ export function ProductGrid({ limit }: { limit?: number }) {
     .slice(0, limit);
 
   return (
-    <>
+    <section className={className}>
+      <h2 className="mb-7 text-[28px] font-bold tracking-tight text-slate-900 sm:text-[36px]">{title}</h2>
       {!limit && (
         <div className="surface mb-8 flex flex-col gap-3 p-4 sm:flex-row">
           <div className="relative flex-1">
@@ -106,7 +80,7 @@ export function ProductGrid({ limit }: { limit?: number }) {
                     className="object-cover"
                   />
                 ) : (
-                  <PipesGraphic />
+                  <Image src="/brand/pipes-plumbing.webp" alt="" fill sizes="33vw" className="object-contain object-bottom pt-5" />
                 )}
               </div>
               <div className="flex flex-1 flex-col p-5">
@@ -137,6 +111,6 @@ export function ProductGrid({ limit }: { limit?: number }) {
           ))}
         </div>
       )}
-    </>
+    </section>
   );
 }

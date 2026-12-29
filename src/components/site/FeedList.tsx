@@ -13,7 +13,7 @@ export function FeedMedia({ post }: { post: FeedPost }) {
     return (
       <iframe
         src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(post.mediaUrl)}`}
-        title={post.caption.slice(0, 120) || 'Florax video'}
+        title={post.caption.slice(0, 120) || 'FlowRax video'}
         loading="lazy"
         allow="encrypted-media; picture-in-picture"
         allowFullScreen
@@ -26,7 +26,7 @@ export function FeedMedia({ post }: { post: FeedPost }) {
       <div className="relative aspect-[4/3] bg-slate-100">
         <Image
           src={post.mediaUrl}
-          alt={post.caption.slice(0, 120) || 'Florax update'}
+          alt={post.caption.slice(0, 120) || 'FlowRax update'}
           fill
           sizes="(max-width: 640px) 100vw, 600px"
           className="object-cover"
@@ -49,7 +49,7 @@ export function FeedList() {
         icon={<Newspaper size={22} />}
         title={failed ? 'The feed could not be loaded' : 'No updates yet'}
         description={
-          failed ? 'Please check your connection and refresh.' : 'New posts from Florax will appear here.'
+          failed ? 'Please check your connection and refresh.' : 'New posts from FlowRax will appear here.'
         }
       />
     );

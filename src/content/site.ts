@@ -1,15 +1,17 @@
 /**
  * Company details and page copy. Anything left as '' is hidden on the site, so
- * nothing false is ever shown. Fill these in with Florax's real details.
+ * nothing false is ever shown. Fill these in with FlowRax's real details.
  */
 export const site = {
-  name: 'Florax',
-  tagline: 'Pipe manufacturing',
+  name: 'FlowRax',
+  legalName: 'FlowRax PVC Pvt. Ltd.',
+  cin: 'U46909TR2025PTC014681',
+  tagline: 'PVC pipes, fittings and tanks',
   description:
-    'Florax is a pipe manufacturer. Browse pipes, order online, apply for a dealership and follow our latest updates.',
+    'FlowRax PVC Pvt. Ltd. in Agartala, Tripura: PVC conduit, UPVC plumbing and agricultural PVC pipes, fittings, tanks and solvent cement.',
   phone: '',
   email: '',
-  address: '',
+  address: 'Baldakhal, Khayerpur, Agartala, West Tripura, Tripura 799008',
   hours: '',
   gstin: '',
 };
@@ -24,8 +26,8 @@ export const nav = [
 
 export const about = {
   intro:
-    'Florax is a pipe manufacturing company. We make pipes and supply them directly to customers and through a growing network of dealers.',
-  body: 'Our aim is simple: make buying pipes straightforward. You can see what we make, order the quantity you need online, and know the status of your order at every step.',
+    'FlowRax PVC Pvt. Ltd. is a pipe company from Baldakhal, Agartala. We make PVC pipes for wiring, plumbing and farming, and supply them directly and through dealers.',
+  body: 'Our aim is simple: make buying pipes straightforward. Choose the type and size you need, ask us for the price, and our team will help you with the rest.',
   values: [
     {
       title: 'Quality first',
@@ -33,7 +35,7 @@ export const about = {
     },
     {
       title: 'Clear pricing',
-      body: 'Prices are shown per unit and your total is worked out before you pay.',
+      body: 'You know the price of every size before you confirm an order.',
     },
     {
       title: 'Strong partnerships',

@@ -48,7 +48,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   ];
 
   return (
-    <DashboardShell links={links} title="Florax Admin" requireAdmin>
+    <DashboardShell links={links} title="FlowRax Admin" requireAdmin>
       {children}
     </DashboardShell>
   );

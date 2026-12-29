@@ -1,12 +1,12 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
-import { LinkButton } from '@/components/ui';
+import { MapPin } from 'lucide-react';
 import { nav, site } from '@/content/site';
+import { EnquiryButton } from './EnquiryButton';
 
-const heading = 'text-[13px] font-semibold text-slate-500';
-const link = 'transition hover:text-brand-700';
+const link = 'transition hover:text-white hover:underline';
 
-/** Light footer hanging from a pipeline, closed by an oversized wordmark. */
+/** Blue footer under a green wave, like the band at the bottom of the company poster. */
 export function Footer() {
   const contact = [
     site.phone && { text: site.phone, href: `tel:${site.phone.replace(/[^+\d]/g, '')}` },
@@ -14,76 +14,54 @@ export function Footer() {
   ].filter((c) => !!c);
 
   return (
-    <footer className="relative overflow-hidden bg-slate-100 text-slate-700">
-      <div aria-hidden className="relative h-9 bg-gradient-to-b from-brand-300 via-brand-600 to-brand-900">
-        <div className="pipe-flow absolute inset-0 opacity-50" />
-        <div className="absolute -inset-y-1 inset-x-0 flex justify-around">
-          {[0, 1, 2, 3].map((i) => (
-            <span key={i} className="h-11 w-6 rounded bg-gradient-to-b from-white via-slate-300 to-slate-600 shadow-md max-sm:[&:nth-child(n+3)]:hidden" />
-          ))}
-        </div>
-      </div>
-
-      <div className="container pt-16 sm:pt-20">
-        <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr_1fr]">
+    <footer className="relative bg-white text-brand-100">
+      <svg aria-hidden viewBox="0 0 1440 120" preserveAspectRatio="none" className="block h-14 w-full sm:h-24">
+        <path d="M0 50C320 -20 620 10 900 55S1300 90 1440 30V120H0Z" fill="#4aa329" />
+        <path d="M0 74C340 0 640 36 920 78S1310 108 1440 56V120H0Z" fill="#0f5cba" />
+        <path d="M0 96C360 34 660 62 940 98S1320 118 1440 82V121H0Z" fill="#0e2f60" />
+      </svg>
+      <div className="-mt-px bg-brand-900">
+        <div className="container grid gap-12 pb-10 pt-8 md:grid-cols-[1.6fr_1fr_1.2fr]">
           <div>
-            <h2 className="max-w-md text-balance text-3xl font-extrabold leading-[1.1] tracking-[-0.03em] text-slate-900 sm:text-[44px]">
-              Have a job that needs pipes?
-            </h2>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <LinkButton href="/products">Shop pipes</LinkButton>
-              <LinkButton href="/dealer" variant="outline">
-                Become a dealer
-              </LinkButton>
-            </div>
+            <span className="inline-block rounded-2xl bg-white px-5 py-3.5">
+              <Image src="/brand/logo.png" width={1154} height={377} alt={site.legalName} sizes="220px" className="h-16 w-auto" />
+            </span>
+            <p className="mt-5 max-w-xs text-[20px] font-semibold leading-snug text-white">Better flow, greener tomorrow</p>
+            <EnquiryButton variant="outline" className="mt-5 border-transparent bg-white">
+              Book a consultation
+            </EnquiryButton>
           </div>
-
           <div>
-            <h3 className={heading}>Explore</h3>
-            <ul className="mt-4 space-y-3 text-[17px] font-semibold text-slate-900">
-              {nav.slice(1).map((l) => (
+            <h2 className="text-[16px] font-bold text-white">Explore</h2>
+            <ul className="mt-4 space-y-3 text-[15px]">
+              {[...nav.slice(1), { label: 'My orders', href: '/dashboard' }].map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className={`group inline-flex items-center gap-1.5 ${link}`}>
+                  <Link href={l.href} className={link}>
                     {l.label}
-                    <ArrowUpRight size={15} className="text-slate-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-600" />
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
-
           <div>
-            <h3 className={heading}>{contact.length || site.address ? 'Talk to us' : 'Your account'}</h3>
-            <ul className="mt-4 space-y-3 text-[15px]">
-              {contact.map((c) => (
-                <li key={c.text}>
-                  <a href={c.href} className={`break-all font-semibold text-slate-900 ${link}`}>
-                    {c.text}
-                  </a>
-                </li>
-              ))}
-              {site.address && <li className="max-w-xs leading-relaxed">{site.address}</li>}
-              <li>
-                <Link href="/dashboard" className={`font-semibold text-slate-900 ${link}`}>
-                  My orders
-                </Link>
-              </li>
-            </ul>
+            <h2 className="text-[16px] font-bold text-white">{site.legalName}</h2>
+            <p className="mt-4 flex gap-2.5 text-[15px] leading-relaxed">
+              <MapPin size={18} className="mt-1 shrink-0 text-leaf-400" />
+              {site.address}
+            </p>
+            {contact.map((c) => (
+              <a key={c.text} href={c.href} className={`mt-3 block break-all text-[15px] ${link}`}>
+                {c.text}
+              </a>
+            ))}
           </div>
         </div>
-
-        <p className="mt-16 border-t border-slate-300 pt-5 text-[13px] text-slate-600">
-          © {new Date().getFullYear()} {site.name}. All rights reserved.
+        {/* Room on the right for the floating contact buttons */}
+        <div className="container border-t border-white/15 pb-24 pt-5 text-[13px] sm:pb-8 sm:pr-72">
+          © {new Date().getFullYear()} {site.legalName} CIN {site.cin}
           {site.gstin && ` GSTIN ${site.gstin}`}
-        </p>
+        </div>
       </div>
-
-      <p
-        aria-hidden
-        className="-mb-[0.2em] mt-4 select-none bg-gradient-to-b from-brand-500 to-brand-200 bg-clip-text text-center text-[27vw] font-extrabold leading-[0.95] tracking-[-0.07em] text-transparent"
-      >
-        florax
-      </p>
     </footer>
   );
 }

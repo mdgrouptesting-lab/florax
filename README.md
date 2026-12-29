@@ -1,6 +1,6 @@
-# Florax
+# FlowRax
 
-Website for Florax, a pipe manufacturer. Next.js 15 (App Router), TypeScript, Tailwind CSS,
+Website for FlowRax, a pipe manufacturer. Next.js 15 (App Router), TypeScript, Tailwind CSS,
 Firebase (project `florax-pipes`) for login, data and photos.
 
 ## Pages

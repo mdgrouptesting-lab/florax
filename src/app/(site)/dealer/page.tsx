@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: 'Become a Dealer', description: 'Fill
 export default function Page() {
   return (
     <>
-      <PageHero title="Become a Florax dealer" subtitle="Fill in the form and our team will contact you about supplying your area." crumbs={[{ label: 'Become a Dealer' }]} />
+      <PageHero title="Become a FlowRax dealer" subtitle="Fill in the form and our team will contact you about supplying your area." crumbs={[{ label: 'Become a Dealer' }]} />
       <Section>
         <div className="container max-w-4xl">
           <DealerForm />

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
 import { CalendarCheck, CheckCircle2, Send, X } from 'lucide-react';
 import { db } from '@/lib/firebase';
+import { ENQUIRY_EVENT } from '@/lib/enquiry';
 import { fetchWhatsApp } from '@/lib/queries';
 import { whatsappLink } from '@/lib/whatsapp';
 import { Button, Field, Input, Select, Textarea } from '@/components/ui';
@@ -44,6 +45,16 @@ export function ContactWidget() {
     fetchWhatsApp().then(setWhatsapp).catch(() => undefined);
   }, []);
 
+  useEffect(() => {
+    const onEnquiry = (e: Event) => {
+      const message = (e as CustomEvent<string>).detail;
+      if (message) setForm((f) => ({ ...f, assistance: ASSISTANCE[1], message }));
+      open();
+    };
+    window.addEventListener(ENQUIRY_EVENT, onEnquiry);
+    return () => window.removeEventListener(ENQUIRY_EVENT, onEnquiry);
+  }, []);
+
   const bind = (k: keyof typeof EMPTY) => ({
     value: form[k],
     onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
@@ -66,7 +77,7 @@ export function ContactWidget() {
       await addDoc(collection(db, 'bookings'), { ...clean, status: 'new', createdAt: serverTimestamp() });
       setSummary(
         [
-          `Hello Florax, I am ${clean.name} from ${clean.city}, ${clean.state}.`,
+          `Hello FlowRax, I am ${clean.name} from ${clean.city}, ${clean.state}.`,
           `I need help with: ${clean.assistance} (${clean.area}).`,
           `Preferred: ${clean.meeting}, ${clean.preferredDate}, ${clean.preferredTime}.`,
           clean.message,
@@ -101,7 +112,7 @@ export function ContactWidget() {
         </button>
         {whatsapp && (
           <a
-            href={whatsappLink(whatsapp, 'Hello Florax, I would like to know more about your pipes.')}
+            href={whatsappLink(whatsapp, 'Hello FlowRax, I would like to know more about your pipes.')}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat with us on WhatsApp"

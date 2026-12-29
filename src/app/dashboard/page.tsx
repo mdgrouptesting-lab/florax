@@ -97,7 +97,7 @@ export default function MyOrdersPage() {
           </div>
           {o.adminNote && (
             <p className="mt-4 rounded-lg bg-slate-50 p-3 text-[13px] text-slate-600">
-              <span className="font-semibold">Message from Florax:</span> {o.adminNote}
+              <span className="font-semibold">Message from FlowRax:</span> {o.adminNote}
             </p>
           )}
           {o.status === 'rejected' && <Resubmit order={o} />}

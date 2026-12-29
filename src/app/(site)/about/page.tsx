@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { PageHero } from '@/components/site/PageHero';
-import { PipesGraphic } from '@/components/site/PipeGraphics';
 import { LinkButton, Section, SectionHeading } from '@/components/ui';
 import { about, site } from '@/content/site';
 
@@ -8,6 +8,8 @@ export const metadata: Metadata = { title: 'About', description: about.intro };
 
 export default function AboutPage() {
   const facts = [
+    ['Company', site.legalName],
+    ['CIN', site.cin],
     ['Phone', site.phone],
     ['Email', site.email],
     ['Address', site.address],
@@ -17,7 +19,7 @@ export default function AboutPage() {
 
   return (
     <>
-      <PageHero title="About Florax" subtitle={about.intro} crumbs={[{ label: 'About' }]} />
+      <PageHero title="About FlowRax" subtitle={about.intro} crumbs={[{ label: 'About' }]} />
       <Section>
         <div className="container grid items-center gap-12 lg:grid-cols-2">
           <div>
@@ -42,8 +44,8 @@ export default function AboutPage() {
               </LinkButton>
             </div>
           </div>
-          <div className="relative aspect-[6/5] overflow-hidden rounded-[2.5rem] bg-slate-100">
-            <PipesGraphic />
+          <div className="rounded-3xl bg-gradient-to-b from-brand-50 to-brand-200 px-6 pt-8">
+            <Image src="/brand/hero.webp" width={1860} height={1462} alt="FlowRax water tank, PVC pipes, fittings and solvent cement" sizes="(max-width: 1024px) 100vw, 600px" className="w-full" />
           </div>
         </div>
       </Section>

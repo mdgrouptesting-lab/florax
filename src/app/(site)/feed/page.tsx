@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: 'Feed', description: 'Photos, videos 
 export default function Page() {
   return (
     <>
-      <PageHero title="Florax feed" subtitle="Photos, videos and updates from our team." crumbs={[{ label: 'Feed' }]} />
+      <PageHero title="FlowRax feed" subtitle="Photos, videos and updates from our team." crumbs={[{ label: 'Feed' }]} />
       <Section>
         <div className="container">
           <FeedList />

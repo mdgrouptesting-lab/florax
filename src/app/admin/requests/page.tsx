@@ -142,7 +142,7 @@ export default function AdminRequestsPage() {
                   <Phone size={15} /> {b.phone}
                 </a>
                 {chat && (
-                  <a href={whatsappLink(chat, `Hello ${b.name}, this is Florax about your consultation request.`)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:underline">
+                  <a href={whatsappLink(chat, `Hello ${b.name}, this is FlowRax about your consultation request.`)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:underline">
                     <WhatsAppIcon size={16} /> WhatsApp
                   </a>
                 )}

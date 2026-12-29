@@ -1,8 +1,8 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { Logo } from '@/components/site/Logo';
 import { ContourField } from '@/components/site/ContourField';
-import { PipesGraphic } from '@/components/site/PipeGraphics';
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -23,8 +23,8 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <ContourField />
         </div>
         <div className="relative flex h-full flex-col justify-center px-14">
-          <div className="relative aspect-[6/5] w-full max-w-lg">
-            <PipesGraphic />
+          <div className="w-full max-w-lg">
+            <Image src="/brand/hero.webp" width={1860} height={1462} alt="FlowRax water tank, PVC pipes, fittings and solvent cement" sizes="(max-width: 1024px) 100vw, 600px" className="w-full" />
           </div>
           <h2 className="mt-6 max-w-md text-4xl font-extrabold tracking-[-0.03em] text-slate-900">Order pipes, track every step.</h2>
         </div>

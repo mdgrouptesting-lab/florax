@@ -1,0 +1,64 @@
+'use client';
+
+import Image from 'next/image';
+import { useState } from 'react';
+import { Check } from 'lucide-react';
+import { PIPES, type PipeType } from '@/content/catalog';
+import { cn } from '@/lib/utils';
+import { EnquiryButton } from './EnquiryButton';
+
+function PipeRow({ pipe }: { pipe: PipeType }) {
+  const [picked, setPicked] = useState<string[]>([]);
+  const toggle = (size: string) => setPicked((p) => (p.includes(size) ? p.filter((s) => s !== size) : [...p, size]));
+  // Keep the order of the size list, not the order of clicking.
+  const chosen = pipe.sizes.filter((s) => picked.includes(s));
+
+  return (
+    <article id={pipe.id} className="grid scroll-mt-28 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-soft md:grid-cols-[300px_1fr]">
+      <div className="flex h-64 items-end justify-center bg-gradient-to-b from-brand-50 to-brand-200 px-6 pt-6 md:h-full md:min-h-[320px]">
+        <Image src={pipe.image.src} width={pipe.image.width} height={pipe.image.height} alt={`FlowRax ${pipe.name}`} className="h-full max-h-[320px] w-auto object-contain object-bottom" />
+      </div>
+      <div className="p-6 sm:p-9">
+        <p className="text-[14px] font-semibold text-leaf-700">{pipe.use}</p>
+        <h2 className="mt-1 text-[26px] font-bold leading-tight text-slate-900 sm:text-[30px]">{pipe.name}</h2>
+        <p className="mt-2 max-w-xl text-[16px] leading-relaxed text-slate-600">{pipe.description}</p>
+        <fieldset className="mt-6">
+          <legend className="text-[14px] font-semibold text-slate-800">Choose the sizes you need</legend>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {pipe.sizes.map((size) => {
+              const on = picked.includes(size);
+              return (
+                <button
+                  key={size}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => toggle(size)}
+                  className={cn(
+                    'inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-[15px] font-semibold transition',
+                    on ? 'border-brand-700 bg-brand-700 text-white' : 'border-slate-300 bg-white text-slate-800 hover:border-brand-500 hover:bg-brand-50',
+                  )}
+                >
+                  {on && <Check size={15} />}
+                  {size}
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
+        <EnquiryButton className="mt-7" message={`Please send me the price for: ${pipe.name}${chosen.length ? `, size ${chosen.join(', ')}` : ''}.`}>
+          {chosen.length ? `Ask for price (${chosen.length} ${chosen.length === 1 ? 'size' : 'sizes'})` : 'Ask for price'}
+        </EnquiryButton>
+      </div>
+    </article>
+  );
+}
+
+export function Catalog() {
+  return (
+    <div className="grid gap-6">
+      {PIPES.map((p) => (
+        <PipeRow key={p.id} pipe={p} />
+      ))}
+    </div>
+  );
+}

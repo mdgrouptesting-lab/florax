@@ -105,7 +105,7 @@ export const watchFeed = (cb: (l: FeedPost[]) => void, onError?: () => void) =>
 
 export const DEFAULT_PAYMENT_SETTINGS: PaymentSettings = {
   upiId: '',
-  accountName: 'Florax',
+  accountName: 'FlowRax',
   qrImageUrl: '',
   bankName: '',
   accountNumber: '',

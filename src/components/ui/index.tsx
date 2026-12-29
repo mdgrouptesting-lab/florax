@@ -19,7 +19,7 @@ type Size = 'sm' | 'md' | 'lg';
 
 const VARIANTS: Record<Variant, string> = {
   primary:
-    'bg-gradient-to-r from-brand-600 to-teal-700 text-white shadow-lift hover:from-brand-700 hover:to-teal-800 focus-visible:outline-brand-600',
+    'bg-gradient-to-r from-brand-600 to-brand-700 text-white shadow-lift hover:from-brand-700 hover:to-brand-800 focus-visible:outline-brand-600',
   secondary:
     'bg-ink-900 text-white hover:bg-ink-800 focus-visible:outline-ink-900 dark:bg-white dark:text-ink-900 dark:hover:bg-slate-200',
   outline:

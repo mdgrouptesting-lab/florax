@@ -91,7 +91,7 @@ export default function HomePage() {
         <ProductGrid limit={3} title="Buy online" className="pb-20" />
       </div>
 
-      <section className="bg-brand-900 py-16 text-white sm:py-24">
+      <section className="bg-brand-700 py-16 text-white sm:py-24">
         <div className="container grid gap-12 lg:grid-cols-[1fr_1.6fr]">
           <div>
             <h2 className="text-balance text-[32px] font-extrabold leading-[1.08] tracking-[-0.03em] text-white sm:text-[46px]">How to order from us</h2>
@@ -102,7 +102,7 @@ export default function HomePage() {
           <ol className="divide-y divide-white/15">
             {STEPS.map(([title, body], i) => (
               <li key={title} className="flex gap-5 py-6 first:pt-0 last:pb-0">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-leaf-600 text-[18px] font-bold">{i + 1}</span>
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-[18px] font-bold text-brand-700">{i + 1}</span>
                 <div>
                   <h3 className="text-[21px] font-bold">{title}</h3>
                   <p className="mt-1 text-[16px] leading-relaxed text-brand-100">{body}</p>
@@ -122,8 +122,8 @@ export default function HomePage() {
             About FlowRax
           </LinkButton>
         </article>
-        <article className="flex flex-col items-start rounded-3xl bg-leaf-100 p-8 sm:flex-row sm:gap-6 lg:col-span-2">
-          <Handshake size={34} className="mb-5 shrink-0 text-leaf-700" />
+        <article className="flex flex-col items-start rounded-3xl bg-brand-100 p-8 sm:flex-row sm:gap-6 lg:col-span-2">
+          <Handshake size={34} className="mb-5 shrink-0 text-brand-700" />
           <div>
             <h2 className="text-[26px] font-bold leading-tight text-slate-900">Sell FlowRax in your area</h2>
             <p className="mt-2 text-[16px] leading-relaxed text-slate-700">Tell us about your shop and our team will contact you.</p>
@@ -132,8 +132,8 @@ export default function HomePage() {
             </LinkButton>
           </div>
         </article>
-        <article className="flex flex-col items-start rounded-3xl bg-brand-100 p-8 sm:flex-row sm:gap-6 lg:col-span-2">
-          <Newspaper size={34} className="mb-5 shrink-0 text-brand-700" />
+        <article className="flex flex-col items-start rounded-3xl bg-water-100 p-8 sm:flex-row sm:gap-6 lg:col-span-2">
+          <Newspaper size={34} className="mb-5 shrink-0 text-water-700" />
           <div>
             <h2 className="text-[26px] font-bold leading-tight text-slate-900">See what we are working on</h2>
             <p className="mt-2 text-[16px] leading-relaxed text-slate-700">Photos, videos and news from our own team.</p>

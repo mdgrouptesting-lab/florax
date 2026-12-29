@@ -35,7 +35,7 @@ export default function AdminOverview() {
           <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600">
             <c.icon size={20} />
           </span>
-          <p className="mt-5 font-display text-2xl font-extrabold text-slate-900">{c.value ?? '…'}</p>
+          <p className="mt-5 font-display text-2xl font-extrabold text-brand-700">{c.value ?? '…'}</p>
           <p className="mt-1 text-[13px] text-slate-500">{c.label}</p>
         </Link>
       ))}

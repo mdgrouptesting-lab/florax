@@ -36,11 +36,13 @@ export function SiteHeader() {
     >
       <div
         className={cn(
-          'mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-6 rounded-full border border-white bg-white/85 pl-5 pr-3 backdrop-blur-xl transition-shadow',
-          scrolled ? 'shadow-[0_14px_40px_-16px_rgba(14,47,96,.35)]' : 'shadow-sm',
+          'mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-6 rounded-full bg-brand-700 pl-2 pr-3 transition-shadow',
+          scrolled ? 'shadow-[0_14px_40px_-16px_rgba(22,50,14,.55)]' : 'shadow-sm',
         )}
       >
-        <Logo />
+        <span className="flex h-12 items-center rounded-full bg-white px-4">
+          <Logo />
+        </span>
 
         <nav className="hidden items-center gap-1 lg:flex">
           {nav.map((l) => (
@@ -50,8 +52,8 @@ export function SiteHeader() {
               className={cn(
                 'rounded-full px-3.5 py-2 text-[14.5px] font-medium transition',
                 isActive(l.href)
-                  ? 'bg-brand-700 text-white'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+                  ? 'bg-white text-brand-800'
+                  : 'text-white hover:bg-white/15',
               )}
             >
               {l.label}
@@ -62,14 +64,14 @@ export function SiteHeader() {
         <div className="hidden items-center gap-2 lg:flex">
           <Link
             href={account.href}
-            className="inline-flex h-10 items-center gap-2 rounded-full px-4 text-[14px] font-semibold text-slate-700 transition hover:bg-slate-100"
+            className="inline-flex h-10 items-center gap-2 rounded-full px-4 text-[14px] font-semibold text-white transition hover:bg-white/15"
           >
             {user && <LayoutDashboard size={16} />}
             {account.label}
           </Link>
           <Link
             href="/products"
-            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-gradient-to-r from-brand-600 to-brand-700 px-5 text-[14px] font-semibold text-white transition hover:from-brand-700 hover:to-brand-800"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-5 text-[14px] font-semibold text-brand-800 transition hover:bg-brand-100"
           >
             Our products <ArrowRight size={15} />
           </Link>
@@ -77,7 +79,7 @@ export function SiteHeader() {
 
         <button
           onClick={() => setOpen((v) => !v)}
-          className="grid h-11 w-11 place-items-center rounded-full border border-slate-200 text-slate-700 lg:hidden"
+          className="grid h-11 w-11 place-items-center rounded-full bg-white text-brand-800 lg:hidden"
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
         >

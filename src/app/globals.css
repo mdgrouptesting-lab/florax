@@ -79,7 +79,7 @@
   }
   /* Headline gradient that slowly travels through the palette. */
   .gradient-text {
-    background-image: linear-gradient(100deg, #0f5cba, #1c74d8, #37831d, #4aa329, #37831d, #0f5cba);
+    background-image: linear-gradient(100deg, #37831d, #4aa329, #2b661a, #37831d, #4aa329, #37831d);
     background-size: 400% 100%;
     animation: gradient-travel 14s linear infinite;
     @apply bg-clip-text text-transparent;

@@ -19,7 +19,7 @@ function PipeRow({ pipe }: { pipe: PipeType }) {
         <Image src={pipe.image.src} width={pipe.image.width} height={pipe.image.height} alt={`FlowRax ${pipe.name}`} className="h-full max-h-[320px] w-auto object-contain object-bottom" />
       </div>
       <div className="p-6 sm:p-9">
-        <p className="text-[14px] font-semibold text-leaf-700">{pipe.use}</p>
+        <p className="text-[14px] font-semibold text-brand-700">{pipe.use}</p>
         <h2 className="mt-1 text-[26px] font-bold leading-tight text-slate-900 sm:text-[30px]">{pipe.name}</h2>
         <p className="mt-2 max-w-xl text-[16px] leading-relaxed text-slate-600">{pipe.description}</p>
         <fieldset className="mt-6">

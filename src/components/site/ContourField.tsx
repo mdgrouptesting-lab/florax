@@ -40,10 +40,10 @@ void main() {
   vec2 edge = .5 * uRes / unit;
   float t = uTime;
 
-  vec3 c = vec3(.965, .98, 1.);
-  c = mix(c, vec3(.66, .83, .98), .7 * glow(p, vec2(-edge.x * .85, edge.y * .8) + .06 * sin(t * .3), .55));
-  c = mix(c, vec3(.76, .92, .70), .65 * glow(p, vec2(edge.x * .8, -edge.y * .65) + .07 * cos(t * .23), .55));
-  c = mix(c, vec3(.72, .87, .99), .65 * glow(p, vec2(edge.x * .9, edge.y * .7), .5));
+  vec3 c = vec3(.965, .985, .955);
+  c = mix(c, vec3(.68, .89, .58), .7 * glow(p, vec2(-edge.x * .85, edge.y * .8) + .06 * sin(t * .3), .55));
+  c = mix(c, vec3(.74, .92, .65), .65 * glow(p, vec2(edge.x * .8, -edge.y * .65) + .07 * cos(t * .23), .55));
+  c = mix(c, vec3(.80, .92, .95), .65 * glow(p, vec2(edge.x * .9, edge.y * .7), .5));
   c = mix(c, vec3(.88, .96, .84), .50 * glow(p, vec2(-edge.x * .05, -edge.y * .55) + .08 * sin(t * .19 + 2.), .42));
 
   vec2 q = p + vec2(0., -uScroll * .35);
@@ -54,7 +54,7 @@ void main() {
   float d = abs(fract(v - .5) - .5) / max(w, 1e-5);
   // Fade where the field is almost flat, otherwise a line turns into a blot.
   float line = (1. - smoothstep(.35, 1.35, d)) * smoothstep(.6, 3., w * unit);
-  c = mix(c, vec3(.24, .46, .74), line * .26);
+  c = mix(c, vec3(.27, .52, .20), line * .26);
   color = vec4(c, 1.);
 }`;
 
@@ -163,7 +163,7 @@ export function ContourField({ className }: { className?: string }) {
       ref={ref}
       aria-hidden
       className={cn(
-        'pointer-events-none h-full w-full bg-[radial-gradient(40%_60%_at_5%_5%,#b5d6fb,transparent),radial-gradient(40%_60%_at_95%_90%,#cdebbd,transparent)] bg-slate-50',
+        'pointer-events-none h-full w-full bg-[radial-gradient(40%_60%_at_5%_5%,#bfe7aa,transparent),radial-gradient(40%_60%_at_95%_90%,#cdebbd,transparent)] bg-slate-50',
         className,
       )}
     />

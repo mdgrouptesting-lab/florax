@@ -8,7 +8,7 @@ export function RangeCards() {
     <div className="grid gap-5 md:grid-cols-3">
       {RANGE.map((r) => (
         <article key={r.name} className="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white">
-          <div className="flex h-60 items-end justify-center bg-gradient-to-b from-leaf-50 to-leaf-200 px-6 pt-6">
+          <div className="flex h-60 items-end justify-center bg-gradient-to-b from-brand-50 to-brand-200 px-6 pt-6">
             <Image src={r.image.src} width={r.image.width} height={r.image.height} alt={`FlowRax ${r.name.toLowerCase()}`} className="max-h-full w-auto object-contain object-bottom" />
           </div>
           <div className="flex flex-1 flex-col items-start p-6">

@@ -6,7 +6,7 @@ import { EnquiryButton } from './EnquiryButton';
 
 const link = 'transition hover:text-white hover:underline';
 
-/** Blue footer under a green wave, like the band at the bottom of the company poster. */
+/** Green footer under a wave, like the band at the bottom of the company poster. */
 export function Footer() {
   const contact = [
     site.phone && { text: site.phone, href: `tel:${site.phone.replace(/[^+\d]/g, '')}` },
@@ -16,11 +16,11 @@ export function Footer() {
   return (
     <footer className="relative bg-white text-brand-100">
       <svg aria-hidden viewBox="0 0 1440 120" preserveAspectRatio="none" className="block h-14 w-full sm:h-24">
-        <path d="M0 50C320 -20 620 10 900 55S1300 90 1440 30V120H0Z" fill="#4aa329" />
-        <path d="M0 74C340 0 640 36 920 78S1310 108 1440 56V120H0Z" fill="#0f5cba" />
-        <path d="M0 96C360 34 660 62 940 98S1320 118 1440 82V121H0Z" fill="#0e2f60" />
+        <path d="M0 50C320 -20 620 10 900 55S1300 90 1440 30V120H0Z" fill="#1c74d8" />
+        <path d="M0 74C340 0 640 36 920 78S1310 108 1440 56V120H0Z" fill="#6cbd49" />
+        <path d="M0 96C360 34 660 62 940 98S1320 118 1440 82V121H0Z" fill="#26511a" />
       </svg>
-      <div className="-mt-px bg-brand-900">
+      <div className="-mt-px bg-brand-800">
         <div className="container grid gap-12 pb-10 pt-8 md:grid-cols-[1.6fr_1fr_1.2fr]">
           <div>
             <span className="inline-block rounded-2xl bg-white px-5 py-3.5">
@@ -46,7 +46,7 @@ export function Footer() {
           <div>
             <h2 className="text-[16px] font-bold text-white">{site.legalName}</h2>
             <p className="mt-4 flex gap-2.5 text-[15px] leading-relaxed">
-              <MapPin size={18} className="mt-1 shrink-0 text-leaf-400" />
+              <MapPin size={18} className="mt-1 shrink-0 text-brand-300" />
               {site.address}
             </p>
             {contact.map((c) => (

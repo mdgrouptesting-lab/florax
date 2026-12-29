@@ -57,8 +57,8 @@ export function TeamSection() {
                       <span
                         key={index}
                         onAnimationEnd={() => go(index + 1)}
-                        style={{ animation: 'grow 6s linear both', animationPlayState: paused || hovered ? 'paused' : 'running' }}
-                        className="block h-full w-full rounded-full bg-brand-600"
+                        style={{ animationPlayState: paused || hovered ? 'paused' : 'running' }}
+                        className="block h-full w-full animate-grow rounded-full bg-brand-600"
                       />
                     )}
                   </span>

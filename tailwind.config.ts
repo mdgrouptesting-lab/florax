@@ -126,6 +126,7 @@ const config: Config = {
         marquee: 'marquee 32s linear infinite',
         float: 'float 6s ease-in-out infinite',
         shimmer: 'shimmer 1.6s infinite',
+        grow: 'grow 6s linear both',
       },
     },
   },

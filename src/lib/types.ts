@@ -97,6 +97,17 @@ export interface Offer {
   createdAt: number;
 }
 
+export interface TeamMember {
+  id: string;
+  name: string;
+  role: string;
+  bio: string;
+  photoUrl: string; // '' shows a drawn portrait
+  order: number;
+  published: boolean;
+  createdAt: number;
+}
+
 export interface PaymentSettings {
   upiId: string;
   accountName: string;

@@ -13,7 +13,7 @@ import {
   type Query,
 } from 'firebase/firestore';
 import { db, isFirebaseConfigured } from '@/lib/firebase';
-import type { Booking, DealerApplication, Offer, Order, PaymentSettings, Product } from '@/lib/types';
+import type { Booking, DealerApplication, Offer, Order, PaymentSettings, Product, TeamMember } from '@/lib/types';
 
 /** Firestore Timestamp | number | undefined -> epoch millis */
 export function toMillis(value: unknown): number {
@@ -112,6 +112,16 @@ export const watchLiveOffers = (cb: (l: Offer[]) => void, onError?: () => void) 
 
 export const watchAllOffers = (cb: (l: Offer[]) => void, onError?: () => void) =>
   watchList<Offer>(() => query(collection(db, 'offers'), orderBy('createdAt', 'desc')), cb, onError);
+
+export const watchPublishedTeam = (cb: (l: TeamMember[]) => void, onError?: () => void) =>
+  watchList<TeamMember>(
+    () => query(collection(db, 'team'), where('published', '==', true)),
+    (list) => cb(list.sort((a, b) => a.order - b.order)),
+    onError,
+  );
+
+export const watchAllTeam = (cb: (l: TeamMember[]) => void, onError?: () => void) =>
+  watchList<TeamMember>(() => query(collection(db, 'team'), orderBy('order')), cb, onError);
 
 export const DEFAULT_PAYMENT_SETTINGS: PaymentSettings = {
   upiId: '',

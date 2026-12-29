@@ -12,7 +12,7 @@ Firebase (project `florax-pipes`) for login, data and photos.
 | `/dealer` | Dealer application form |
 | `/offers` | Upcoming offers |
 | `/dashboard` | Customer's orders and status |
-| `/admin` | Orders, products, dealers, requests, offers, payment settings |
+| `/admin` | Orders, products, dealers, requests, offers, team, payment settings |
 
 ## Run
 

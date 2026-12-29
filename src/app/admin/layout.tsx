@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { collection, onSnapshot, query, where } from 'firebase/firestore';
-import { BadgePercent, Boxes, CalendarCheck, Handshake, LayoutDashboard, Package, Settings } from 'lucide-react';
+import { BadgePercent, Boxes, CalendarCheck, Handshake, LayoutDashboard, Package, Settings, Users } from 'lucide-react';
 import { db } from '@/lib/firebase';
 import { DashboardShell, type NavLink } from '@/components/dashboard/Shell';
 import { useAuth } from '@/components/providers/AuthProvider';
@@ -44,6 +44,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { label: 'Products', href: '/admin/products', icon: Boxes },
     { label: 'Dealers', href: '/admin/dealers', icon: Handshake, badge: dealers },
     { label: 'Upcoming Offers', href: '/admin/offers', icon: BadgePercent },
+    { label: 'Team', href: '/admin/team', icon: Users },
     { label: 'Payment Settings', href: '/admin/settings', icon: Settings },
   ];
 

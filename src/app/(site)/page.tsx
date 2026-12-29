@@ -5,6 +5,7 @@ import { ContourField } from '@/components/site/ContourField';
 import { EnquiryButton } from '@/components/site/EnquiryButton';
 import { ProductGrid } from '@/components/site/ProductGrid';
 import { RangeCards } from '@/components/site/RangeCards';
+import { TeamSection } from '@/components/site/TeamSection';
 import { LinkButton } from '@/components/ui';
 import { PIPES } from '@/content/catalog';
 import { about } from '@/content/site';
@@ -112,6 +113,8 @@ export default function HomePage() {
           </ol>
         </div>
       </section>
+
+      <TeamSection />
 
       <section className="container grid gap-5 py-16 sm:py-24 lg:grid-cols-3">
         <article className="rounded-3xl border border-slate-200 bg-white p-8 lg:row-span-2">

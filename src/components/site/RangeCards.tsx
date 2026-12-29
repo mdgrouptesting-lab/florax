@@ -18,7 +18,7 @@ export function RangeCards({ items = RANGE }: { items?: RangeItem[] }) {
             <p className="mb-5 mt-1.5 flex-1 text-[15px] leading-relaxed text-slate-600">{r.body}</p>
             {r.href ? (
               <LinkButton href={r.href} variant="outline">
-                Choose layers
+                Choose size and layers
               </LinkButton>
             ) : (
               <EnquiryButton variant="outline" message={`Please send me the options and price for: ${r.name}.`}>

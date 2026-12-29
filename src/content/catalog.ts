@@ -6,6 +6,7 @@ export interface CatalogItem {
   description: string;
   option: 'size' | 'layer'; // what the customer chooses
   sizes: string[];
+  capacities?: string[]; // tanks only
   range: string;
   image: { src: string; width: number; height: number };
 }
@@ -59,9 +60,10 @@ export const TANK: CatalogItem = {
   id: 'water-tanks',
   name: 'Multi-Layer Water Tank',
   use: 'Water storage',
-  description: 'Water storage tanks for homes and buildings, available in multiple layers, up to 10.',
+  description: 'Water storage tanks for homes and buildings, from 500 to 2,000 litres and in up to 10 layers.',
   option: 'layer',
   sizes: [2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `${n} layer`),
+  capacities: ['500 litre', '1,000 litre', '2,000 litre'],
   range: 'Up to 10 layers',
   image: { src: '/brand/tank.webp', width: 820, height: 660 },
 };
@@ -74,7 +76,7 @@ export interface RangeItem {
 }
 
 export const RANGE: RangeItem[] = [
-  { name: 'Multi-layer water tanks', body: 'Water storage for homes and buildings, in up to 10 layers.', image: TANK.image, href: `/products#${TANK.id}` },
+  { name: 'Multi-layer water tanks', body: '500 to 2,000 litre tanks for homes and buildings, in up to 10 layers.', image: TANK.image, href: `/products#${TANK.id}` },
   { name: 'Pipe fittings', body: 'Elbows, tees, couplers and brass-threaded fittings.', image: { src: '/brand/fittings.webp', width: 426, height: 666 } },
   { name: 'PVC solvent cement', body: 'For joining PVC pipes and fittings.', image: { src: '/brand/cement.webp', width: 390, height: 450 } },
 ];
